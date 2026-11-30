@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAFDFD">
+<link rel="icon" href="../assets/img/favicon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/favicon/apple-touch-icon.png">
+<title>LLM 추론 최적화 공부 · AIHA Lab 기준</title>
+<link rel="stylesheet" href="../assets/css/summer.css">
+<style>
+  .stamp { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+  .hero h1 { max-width: 18ch; }
+  .sec-body h3 { margin: 48px 0 14px; }
+  .sec-body h3:first-child { margin-top: 0; }
+  .sec-body h3 small { font-size: 13px; font-weight: 400; color: var(--ink-2); margin-left: 8px; letter-spacing: 0; }
+  .sec-body p { max-width: 72ch; }
+  .sec-body p.note { font-size: 14px; color: var(--ink-2); margin: 10px 0 0; }
+  .sec-body p.note b { color: var(--ink); }
+  .tbl td.k, .tbl th.k { white-space: nowrap; }
+  .tbl td.m { font-size: 14px; color: var(--ink-2); }
+  .tbl td.y { white-space: nowrap; font-size: 14px; color: var(--ink-2); }
+  .tbl-scroll table { min-width: 640px; }
+  .rule { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: 72ch; }
+  .rule li { padding: 12px 0; font-size: 15px; border-bottom: 1px solid var(--line); line-height: 1.75; }
+  .rule li b { font-weight: 600; }
+  .calc { border-left: 2px solid var(--line); padding: 4px 0 4px 18px; margin: 16px 0 18px; max-width: 72ch; font-size: 15px; line-height: 1.8; }
+  .calc .h { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 4px; }
+  .step { counter-reset: st; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: 72ch; }
+  .step li { counter-increment: st; padding: 14px 0 14px 44px; position: relative; font-size: 15px; border-bottom: 1px solid var(--line); line-height: 1.75; }
+  .step li::before { content: counter(st, decimal-leading-zero); position: absolute; left: 0; top: 14px; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .step li b { font-weight: 600; }
+  .src { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .src li { padding: 10px 0; font-size: 14px; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="inner">
+    <span class="crumb"><a class="home" href="../index.html">ttomstudio</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">Personal</a></span>
+    <div class="links">
+      <a href="#map">지도</a>
+      <a href="#know">개념</a>
+      <a href="#read">순서</a>
+      <a href="#papers">논문</a>
+      <a href="#bridge">내 일</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="stamp"><span class="eyebrow">한양대 최정욱 교수 AIHA Lab 기준 · 2026-11-30 정리</span></div>
+    <h1>LLM 추론 최적화<br>공부 정리</h1>
+    <p class="lead">모델을 더 싸고 빠르게 돌리는 방법을 연구실 논문 흐름에 맞춰 정리했다. 면접용이 아니라 입학 전후에 읽는 페이지다. 면접에서는 <a class="link-u" href="interview_qa.html">면접 질문</a>의 양자화·KV 캐시 문항 정도만 말한다.</p>
+  </div>
+  <div class="wrap">
+    <svg class="hero-wave" viewBox="0 0 1080 64" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,42 C120,42 150,18 270,18 C390,18 420,42 540,42 C660,42 690,18 810,18 C930,18 960,42 1080,42"/>
+      <path class="accent" d="M0,52 C120,52 150,30 270,30 C390,30 420,52 540,52 C660,52 690,30 810,30 C930,30 960,52 1080,52"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+
+<section class="band rise" id="map">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">01</div>
+      <div>
+        <h2>한 장 지도</h2>
+        <p class="lead">추론 비용은 결국 메모리에서 나온다. 가중치와 KV 캐시를 얼마나 작게, 얼마나 덜 옮기느냐의 싸움이다.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="tbl-scroll">
+        <table class="tbl">
+          <thead><tr><th class="k">기법</th><th>무엇을 줄이나</th><th>연구실에서 하는 것</th></tr></thead>
+          <tbody>
+            <tr><td class="k">양자화</td><td>가중치·활성화·KV 캐시의 비트 수. 16비트를 8·4·2비트로.</td><td class="m">연구실의 중심. 4비트 부동소수점 형식(AMXFP4, NVFP4), 2비트 LLM 보정(RILQ), 추론 모델용 FP4 학습(ReQAT)</td></tr>
+            <tr><td class="k">증류</td><td>큰 모델의 지식을 작은 모델이나 양자화된 모델에 옮긴다.</td><td class="m">양자화 학습을 증류로 돕는 방법(EMNLP 2022, EACL 2023, NeurIPS 2023)</td></tr>
+            <tr><td class="k">가지치기</td><td>덜 중요한 가중치·헤드를 아예 뺀다.</td><td class="m">어텐션 헤드 가지치기(2021). 최근 비중은 작다.</td></tr>
+            <tr><td class="k">KV 캐시 압축</td><td>긴 대화·긴 추론에서 쌓이는 앞 토큰 기억.</td><td class="m">최근 가장 많이 나오는 주제. InfiniPot, BeaconKV, ValueDiff, Tangram, STAR-KV</td></tr>
+            <tr><td class="k">서빙 시스템</td><td>여러 요청을 묶고, 메모리를 나눠 쓰고, 미리 추측한다.</td><td class="m">KV 압축을 실제 서빙 엔진에서 쓸 수 있게 만드는 연구(Tangram)</td></tr>
+            <tr><td class="k">하드웨어</td><td>저비트 연산기, 메모리 옆에서 계산하기.</td><td class="m">메모리 안 연산(PIMphony, HPCA 2026), CXL 메모리 옆 연산, 비선형 연산 근사(NN-LUT)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>연구실 성격:</b> 전자공학과 소속이고 교수님은 IBM 왓슨 연구소에서 저비트 학습·추론(PACT, 8비트 부동소수점 학습)을 하셨다. 그래서 「알고리즘 + 숫자 형식 + 하드웨어」를 같이 본다. 2024년 이후 논문은 거의 전부 LLM, 그중에서도 <b>4비트 이하 양자화</b>와 <b>KV 캐시</b>, 최근에는 <b>추론 모델(긴 생각을 하는 모델)</b>에 몰려 있다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band rise" id="know">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">02</div>
+      <div>
+        <h2>알아야 할 개념</h2>
+        <p class="lead">논문을 읽기 전에 머리에 있어야 하는 것들. 위에서부터 차례로 쌓인다.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+
+      <h3>추론은 왜 느린가<small>모든 기법의 출발점</small></h3>
+      <ul class="rule">
+        <li><b>두 단계로 나뉜다.</b> 질문 전체를 한 번에 읽는 <b>프리필</b>과, 답을 한 토큰씩 만드는 <b>디코드</b>. 프리필은 계산이 많고, 디코드는 계산은 적은데 토큰 하나마다 가중치 전체를 메모리에서 읽어 와야 한다.</li>
+        <li><b>디코드는 메모리 대역폭에 묶인다.</b> GPU는 계산은 남아도는데 메모리에서 숫자를 가져오는 속도가 못 따라간다. 그래서 숫자를 작게 만드는 양자화가 계산을 줄이지 않아도 바로 빨라진다.</li>
+        <li><b>요청을 묶으면 처리량이 오른다.</b> 가중치를 한 번 읽어서 여러 요청에 같이 쓰기 때문이다. 대신 요청마다 KV 캐시가 따로 쌓여서, 묶을 수 있는 수가 KV 캐시 메모리로 정해진다.</li>
+        <li><b>지표는 셋.</b> 첫 토큰까지 걸린 시간(TTFT), 토큰 사이 간격(TPOT), 초당 처리 토큰 수(처리량). 연구에서는 여기에 정확도 손실을 함께 보고한다.</li>
+      </ul>
+      <div class="calc"><span class="h">감 잡는 계산 · 80억 파라미터 모델</span>16비트면 가중치가 약 16GB다. 대역폭이 초당 약 3.35TB인 H100에서 토큰 하나 만들 때마다 16GB를 읽으면 약 5ms, 즉 혼자 쓸 때 초당 200토큰 정도가 상한이다. 4비트로 줄이면 4GB라 이론상 4배까지 빨라질 여지가 생긴다.</div>
+
+      <h3>양자화<small>연구실의 중심</small></h3>
+      <ul class="rule">
+        <li><b>기본 원리.</b> 실수 범위를 정해진 칸 수로 나눠 가장 가까운 칸에 반올림한다. 칸 크기가 스케일, 0이 어디에 오는지가 제로 포인트다. 범위를 대칭으로 잡으면 대칭 양자화, 한쪽으로 치우치게 잡으면 비대칭 양자화.</li>
+        <li><b>스케일을 얼마나 잘게 두나.</b> 텐서 전체에 하나(per-tensor), 출력 채널마다(per-channel), 작은 묶음마다(per-group, 보통 32~128개). 잘게 둘수록 정확하지만 스케일 저장 비용이 는다.</li>
+        <li><b>PTQ와 QAT.</b> 학습이 끝난 모델을 약간의 보정 데이터로 바로 양자화하면 PTQ, 양자화된 상태를 흉내 내며 다시 학습하면 QAT. QAT가 더 정확하지만 LLM에서는 비싸다. 반올림은 미분이 안 돼서 역전파 때는 그냥 통과시키는 근사(STE)를 쓴다.</li>
+        <li><b>무엇을 줄이나.</b> 가중치만 4비트(W4A16)는 메모리를 줄여 디코드를 빠르게 한다. 활성화까지 줄이면(W8A8, W4A8, W4A4) 저비트 연산기를 써서 프리필과 큰 묶음 처리도 빨라진다. KV 캐시까지 줄이면 W4A4KV4.</li>
+        <li><b>문제는 이상치(outlier).</b> LLM이 커지면 활성화의 특정 채널에 아주 큰 값이 생긴다. 이 값 하나 때문에 범위가 넓어져 나머지 값이 전부 뭉개진다. 해결책이 이 분야의 역사다: 큰 채널만 16비트로 따로 계산(LLM.int8), 활성화의 어려움을 가중치 쪽으로 옮기기(SmoothQuant), 중요한 가중치 채널을 키워서 보호(AWQ), 회전 행렬로 값을 고르게 펴기(QuaRot 계열).</li>
+        <li><b>오차를 다음 값이 메우게 한다.</b> GPTQ는 가중치를 한 열씩 양자화하면서 생긴 오차를 아직 안 한 열들이 보정하게 한다. 2차 미분 정보를 근사해서 쓴다. 지금 4비트 PTQ의 표준 출발점이다.</li>
+        <li><b>정수 대신 부동소수점.</b> 4비트 정수는 칸 간격이 고르고, 4비트 부동소수점(E2M1)은 0 근처가 촘촘하고 큰 값 쪽이 성기다. LLM 값 분포는 0 근처에 몰려 있어서 부동소수점이 잘 맞는다.</li>
+        <li><b>마이크로스케일링 형식.</b> MXFP4는 값 32개가 2의 거듭제곱 스케일 하나를 나눠 쓴다. 엔비디아의 NVFP4는 16개 묶음에 8비트 부동소수점 스케일을 쓴다. 최신 GPU(블랙웰)가 이 형식을 하드웨어로 계산한다. 보정 없이 바로 바꿔 넣어도 되는 게 장점인데, 활성화 이상치에는 약하다. 연구실의 AMXFP4가 바로 이 약점을 비대칭 스케일로 푼 논문이다.</li>
+        <li><b>저랭크 보정.</b> 2비트처럼 극단적으로 줄이면 오차가 커진다. 고정된 양자화 가중치 옆에 작은 저랭크 행렬(LoRA 같은 것)을 붙여 오차를 메운다. QLoRA가 이 구조로 미세조정을 했고, 연구실의 RILQ, Align-Then-Correct가 이 줄기다.</li>
+        <li><b>추론 모델에서 새로 생긴 문제.</b> 긴 생각을 하는 모델은 4비트에서 정확도가 크게 떨어진다. 연구실 논문(ReQAT, ReSET)은 오류가 숫자나 연산자처럼 「확신이 커야 하는 토큰」에 몰리고, 그 작은 실수가 긴 추론을 따라 번진다는 걸 보였다. 엔트로피 개념이 여기서 쓰인다.</li>
+      </ul>
+
+      <h3>증류<small>양자화를 돕는 도구로 쓴다</small></h3>
+      <ul class="rule">
+        <li><b>기본.</b> 큰 모델(선생)의 출력 확률 분포 전체를 작은 모델(학생)이 따라 배우게 한다. 정답 하나만 보는 것보다 「틀린 답들 사이의 관계」까지 배운다. 온도를 올려 분포를 부드럽게 만든다.</li>
+        <li><b>양자화와 섞기.</b> QAT를 할 때 원래 16비트 모델을 선생으로 두면 훨씬 잘 수렴한다. 연구실은 무엇을 따라 하게 할지(어텐션 맵, 로짓, 토큰별 가중)를 연구해 왔다.</li>
+        <li><b>손실은 KL 발산.</b> 두 분포가 얼마나 다른지를 재는 값이다. 면접 질문의 교차엔트로피·KL 문항과 이어진다.</li>
+      </ul>
+
+      <h3>가지치기<small>짧게 알아 두기</small></h3>
+      <ul class="rule">
+        <li><b>비구조적 vs 구조적.</b> 가중치를 하나씩 0으로 만들면 정확도는 잘 유지되지만 하드웨어가 빨라지지 않는다. 채널·헤드·층을 통째로 빼면 바로 빨라지지만 정확도가 더 떨어진다.</li>
+        <li><b>2:4 희소성.</b> 4개 중 2개를 0으로 두는 규칙이면 엔비디아 GPU가 하드웨어로 빠르게 계산한다. 둘의 중간 타협.</li>
+        <li><b>LLM에서는.</b> 재학습 없이 한 번에 50%를 자르는 SparseGPT, 가중치 크기 × 입력 크기로 중요도를 재는 Wanda가 기준점이다.</li>
+      </ul>
+
+      <h3>KV 캐시<small>연구실 최근 주제</small></h3>
+      <ul class="rule">
+        <li><b>무엇인가.</b> 디코드 때 앞 토큰들의 키와 값을 매번 다시 계산하지 않으려고 저장해 두는 것. 토큰 수에 비례해서 커진다.</li>
+        <li><b>줄이는 방법 다섯 가지.</b> ① 덜 중요한 토큰 버리기(H2O, 처음 몇 토큰을 남기는 StreamingLLM, 연구실의 BeaconKV, ValueDiff) ② KV를 저비트로 저장하기 ③ 저랭크로 압축하기(STAR-KV) ④ 앞부분을 요약해 고정 메모리 안에 담기(InfiniPot) ⑤ 모델 구조 자체에서 헤드를 공유하기(GQA).</li>
+        <li><b>버리기의 함정.</b> 대부분 「최근 질문들이 많이 본 토큰이 앞으로도 중요하다」고 가정한다. 추론 모델은 한참 뒤에 처음 세운 계획을 다시 보러 가는데(BeaconKV), 최신 모델은 첫 토큰에 몰리는 어텐션(sink)이 약해져 기존 방법이 깨진다(ValueDiff).</li>
+        <li><b>압축해도 서빙에서 안 빨라질 수 있다.</b> 헤드마다 다르게 압축하면 메모리 페이지가 조각나서 실제 엔진에서는 이득이 사라진다. Tangram은 이걸 서빙 엔진 쪽에서 푼다. 알고리즘과 시스템을 같이 봐야 하는 이유다.</li>
+      </ul>
+      <div class="calc"><span class="h">감 잡는 계산 · Llama 3 8B</span>32층, KV 헤드 8개, 헤드 크기 128, 16비트면 토큰 하나에 키와 값을 합쳐 약 128KB다. 1천 토큰이면 약 125MB, 12만 8천 토큰이면 약 16GB로 모델 가중치와 같아진다. 사용자가 여럿이면 KV 캐시가 가중치보다 커진다.</div>
+
+      <h3>서빙 시스템<small>백엔드 경력이 바로 쓰이는 곳</small></h3>
+      <ul class="rule">
+        <li><b>연속 배칭.</b> 묶음 전체가 끝날 때까지 기다리지 않고, 끝난 요청 자리에 새 요청을 바로 넣는다.</li>
+        <li><b>PagedAttention (vLLM).</b> KV 캐시를 운영체제의 페이지처럼 고정 크기 블록으로 나눠 관리해서, 조각난 채 버려지는 메모리를 거의 없앴다. 같은 앞부분을 가진 요청끼리 블록을 공유할 수 있다(프리픽스 캐시).</li>
+        <li><b>추측 디코딩.</b> 작은 모델이 몇 토큰을 먼저 써 보고, 큰 모델이 한 번에 검사해서 맞는 데까지 받아들인다. 결과 분포는 큰 모델 혼자 쓴 것과 같다.</li>
+        <li><b>FlashAttention.</b> 어텐션 표 전체를 느린 메모리에 쓰지 않고, 빠른 칩 안 메모리에서 조각조각 계산한다. 계산량은 같은데 메모리 이동이 줄어 빨라진다. 결과는 근사가 아니라 정확히 같다.</li>
+      </ul>
+
+      <h3>하드웨어<small>연구실이 전자과인 이유</small></h3>
+      <ul class="rule">
+        <li><b>저비트 연산기.</b> H100은 8비트 부동소수점, 블랙웰은 4비트 부동소수점을 하드웨어로 계산한다. 형식이 하드웨어에 들어가야 실제로 빨라진다.</li>
+        <li><b>PIM, CXL.</b> 데이터를 GPU로 옮기는 대신 메모리 안이나 옆에서 계산하면 이동 비용이 준다. 긴 문맥의 KV 캐시처럼 큰데 계산은 단순한 데이터에 맞는다.</li>
+        <li><b>비선형 연산.</b> softmax, GELU, LayerNorm은 저비트 하드웨어에서 의외로 비싸다. NN-LUT는 작은 신경망을 표로 바꿔 근사한다.</li>
+      </ul>
+      <p class="note">모르는 단어가 나오면 MIT 6.5940(효율적인 딥러닝) 강의에서 같은 이름의 장을 찾아본다. 대부분 그대로 나온다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band rise" id="read">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">03</div>
+      <div>
+        <h2>읽는 순서</h2>
+        <p class="lead">고전 → LLM 양자화 → 서빙·KV → 연구실 최신. 한 단계에 4~6편. 각 논문은 요약, 그림, 표만 먼저 본다.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <ol class="step">
+        <li><b>12월 · 기초 다지기.</b> MIT 6.5940 양자화·가지치기·증류 강의를 먼저 듣는다. 논문은 Jacob 2018(정수 추론과 QAT의 기본), Hinton 2015(증류), Deep Compression 세 편. 연구실 논문 중에는 교수님의 PACT를 읽는다.</li>
+        <li><b>1~2월 · LLM 양자화.</b> LLM.int8 → SmoothQuant → GPTQ → AWQ 순서로 이상치 문제가 어떻게 풀렸는지 따라간다. 형식은 FP8 Formats, Microscaling 두 편. 그다음 연구실의 W4A8(EMNLP 2023)과 AMXFP4. 이 시점에 작은 모델을 직접 양자화해 본다(05 참고).</li>
+        <li><b>1학기 · 서빙과 KV 캐시.</b> vLLM(PagedAttention), FlashAttention, 추측 디코딩, StreamingLLM, H2O. 이어서 연구실의 InfiniPot, BeaconKV, Tangram. RAG와 가장 많이 겹치는 단계다.</li>
+        <li><b>2학기 · 연구실 최신 흐름.</b> ReQAT, ReSET(추론 모델 4비트), LFQ(마지막 출력층 양자화), RILQ·Align-Then-Correct(2비트 보정), ValueDiff(최신 모델의 KV 버리기). 지도교수님께 메일을 보내기 전에 이 중 두세 편은 내용을 한 문단으로 말할 수 있게 해 둔다.</li>
+      </ol>
+      <p class="note">LoRA와 QLoRA는 2단계에서 같이 읽어 두면 저랭크 보정 논문이 쉬워진다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band rise" id="papers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">04</div>
+      <div>
+        <h2>추천 논문</h2>
+        <p class="lead">전부 arXiv에서 제목·저자·학회를 확인했다(2026-11-30). 학회가 비어 있는 건 arXiv에 채택 표기가 없는 것.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <h3>분야 기본 논문<small>19편</small></h3>
+      <div class="tbl-scroll">
+        <table class="tbl">
+          <thead><tr><th class="k">논문</th><th class="k">학회</th><th>왜 읽나</th></tr></thead>
+          <tbody>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/1510.00149" target="_blank" rel="noopener">Deep Compression</a></td><td class="y">ICLR 2016</td><td>가지치기 + 양자화 + 압축을 한 줄로 엮은 고전.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/1712.05877" target="_blank" rel="noopener">Quantization and Training … Integer-Arithmetic-Only Inference</a></td><td class="y">CVPR 2018</td><td>스케일·제로 포인트, 가짜 양자화로 하는 QAT의 표준.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/1503.02531" target="_blank" rel="noopener">Distilling the Knowledge in a Neural Network</a></td><td class="y">2015</td><td>증류와 온도.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/1803.03635" target="_blank" rel="noopener">The Lottery Ticket Hypothesis</a></td><td class="y">ICLR 2019</td><td>큰 망 안에 처음부터 잘 학습되는 작은 망이 있다.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2208.07339" target="_blank" rel="noopener">LLM.int8()</a></td><td class="y">NeurIPS 2022</td><td>LLM 활성화 이상치를 처음 체계적으로 보였다.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2211.10438" target="_blank" rel="noopener">SmoothQuant</a></td><td class="y">ICML 2023</td><td>활성화 이상치를 가중치 쪽으로 옮겨 W8A8.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2210.17323" target="_blank" rel="noopener">GPTQ</a></td><td class="y">ICLR 2023</td><td>4비트 가중치 PTQ의 표준 출발점.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2306.00978" target="_blank" rel="noopener">AWQ</a></td><td class="y">MLSys 2024</td><td>활성화로 중요한 가중치를 찾아 보호. 실무에서 가장 많이 쓴다.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2209.05433" target="_blank" rel="noopener">FP8 Formats for Deep Learning</a></td><td class="y">2022</td><td>E4M3와 E5M2. 8비트 부동소수점의 기준 문서.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2310.10537" target="_blank" rel="noopener">Microscaling Data Formats</a></td><td class="y">2023</td><td>MXFP4 등 묶음 스케일 형식. AMXFP4를 읽기 전에.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA</a></td><td class="y">2021</td><td>저랭크 어댑터. 보정 논문들의 바탕.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener">QLoRA</a></td><td class="y">NeurIPS 2023</td><td>4비트로 얼린 모델 위에 LoRA로 미세조정.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2301.00774" target="_blank" rel="noopener">SparseGPT</a></td><td class="y">ICML 2023</td><td>재학습 없이 한 번에 50% 가지치기.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2306.11695" target="_blank" rel="noopener">Wanda</a></td><td class="y">ICLR 2024</td><td>가중치 × 입력 크기로 고르는 가장 단순한 LLM 가지치기.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener">vLLM · PagedAttention</a></td><td class="y">SOSP 2023</td><td>KV 캐시를 페이지로 관리. 서빙의 기본.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">FlashAttention</a></td><td class="y">NeurIPS 2022</td><td>메모리 이동을 줄이면 빨라진다는 걸 보여 준 대표 사례.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2211.17192" target="_blank" rel="noopener">Speculative Decoding</a></td><td class="y">ICML 2023</td><td>작은 모델이 쓰고 큰 모델이 검사. 결과는 같다.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2309.17453" target="_blank" rel="noopener">StreamingLLM (Attention Sinks)</a></td><td class="y">ICLR 2024</td><td>첫 토큰 몇 개만 남겨도 긴 대화가 버틴다. ValueDiff의 배경.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2306.14048" target="_blank" rel="noopener">H2O</a></td><td class="y">NeurIPS 2023</td><td>많이 참조된 토큰만 남기는 KV 버리기의 기준점.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>AIHA Lab 논문<small>최정욱 교수 공저 · 주제별</small></h3>
+      <div class="tbl-scroll">
+        <table class="tbl">
+          <thead><tr><th class="k">논문</th><th class="k">학회</th><th>한 줄로</th></tr></thead>
+          <tbody>
+            <tr><td colspan="3"><b>LLM 양자화와 숫자 형식</b></td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2411.09909" target="_blank" rel="noopener">AMXFP4</a></td><td class="y">2024</td><td>MXFP4가 활성화 이상치에 약한 문제를 비대칭 스케일로 풀어, 보정 없이 4비트 추론.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2311.05161" target="_blank" rel="noopener">Weight and Activation Quantization (W4A8)</a></td><td class="y">EMNLP 2023</td><td>가중치 4비트·활성화 8비트 PTQ. 활성화를 고려한 스케일과 보정 데이터 길이 맞추기.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2605.29756" target="_blank" rel="noopener">LFQ</a></td><td class="y">ICML 2026</td><td>블록 단위 PTQ가 빼먹는 마지막 출력층을 확률 분포 기준으로 다시 맞춰 긴 생성 품질을 살린다.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2606.15682" target="_blank" rel="noopener">ReQAT</a></td><td class="y">ICML 2026</td><td>추론 모델을 W4A4KV4 FP4로 QAT. 오류가 확신이 커야 하는 토큰에 몰린다는 관찰에서 출발.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2606.13233" target="_blank" rel="noopener">ReSET</a></td><td class="y">2026</td><td>NVFP4 추론 모델의 정확도와 작은 묶음 지연을 함께. 추론 단계별 온도 조절.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2412.01129" target="_blank" rel="noopener">RILQ</a></td><td class="y">AAAI 2025</td><td>2비트 LLM의 오차를 LoRA 어댑터로 보정할 때 층끼리 협력하게 해서 랭크에 덜 민감하게.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2610.08164" target="_blank" rel="noopener">Align, Then Correct</a></td><td class="y">2026</td><td>학습 없이 두 단계로 하는 저랭크 오차 보정. 극단적 양자화용.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2407.03051" target="_blank" rel="noopener">Quantized LLM + DPO (QDPO)</a></td><td class="y">ACL 2024</td><td>양자화로 대화 품질이 깨지는 현상을 원래 모델에 맞추는 선호 학습으로 복구.</td></tr>
+            <tr><td colspan="3"><b>양자화 + 증류</b></td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2211.11014" target="_blank" rel="noopener">KD for QAT of Transformer Encoders</a></td><td class="y">EMNLP 2022</td><td>양자화 학습에서 증류가 어텐션을 어떻게 되살리는지 분석.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2302.11812" target="_blank" rel="noopener">Teacher Intervention</a></td><td class="y">EACL 2023</td><td>2비트 이하 QAT가 잘 수렴하도록 선생 모델 신호를 층마다 끼워 넣는다.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2308.06744" target="_blank" rel="noopener">Token-Scaled Logit Distillation</a></td><td class="y">NeurIPS 2023</td><td>3값(ternary) 가중치 생성 모델을 위한 토큰별 가중 증류.</td></tr>
+            <tr><td colspan="3"><b>KV 캐시와 서빙</b></td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2410.01518" target="_blank" rel="noopener">InfiniPot</a></td><td class="y">EMNLP 2024</td><td>고정된 메모리 안에서 앞 문맥을 계속 요약해 담는다. 학습 불필요.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2506.15745" target="_blank" rel="noopener">InfiniPot-V</a></td><td class="y">NeurIPS 2025</td><td>같은 생각을 스트리밍 영상 이해로. 길이와 무관한 메모리 상한.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2609.04971" target="_blank" rel="noopener">BeaconKV</a></td><td class="y">ICML 2026</td><td>긴 추론에서 예전 계획을 다시 보러 가는 토큰을 고려한 KV 압축. 코드 공개(github.com/aiha-lab).</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2609.23314" target="_blank" rel="noopener">ValueDiff</a></td><td class="y">2026</td><td>첫 토큰 쏠림이 약한 최신 모델용 KV 버리기. 키 대신 값 벡터를 본다.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2606.08382" target="_blank" rel="noopener">STAR-KV</a></td><td class="y">2026</td><td>KV를 저랭크로 압축하면서 헤드·블록마다 랭크를 자동으로 고른다.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2606.06302" target="_blank" rel="noopener">Tangram</a></td><td class="y">2026</td><td>헤드마다 다른 KV 압축을 실제 다중 턴 서빙 엔진에서 쓸 수 있게. 시스템 논문.</td></tr>
+            <tr><td colspan="3"><b>하드웨어 · 기타</b></td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2412.20166" target="_blank" rel="noopener">PIMphony</a></td><td class="y">HPCA 2026</td><td>메모리 안 연산(PIM)으로 긴 문맥 LLM 추론을 할 때의 병목을 푼다.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2511.00321" target="_blank" rel="noopener">CXL Processing-Near-Memory for 1M-Token</a></td><td class="y">2025</td><td>100만 토큰 KV를 CXL 메모리로 내리고 메모리 옆에서 골라 온다.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2112.02191" target="_blank" rel="noopener">NN-LUT</a></td><td class="y">2021</td><td>softmax·GELU 같은 비선형 연산을 작은 망 → 표로 근사.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2110.03252" target="_blank" rel="noopener">Layer-wise Attention Head Pruning</a></td><td class="y">2021</td><td>어텐션 헤드 가지치기.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/2509.17489" target="_blank" rel="noopener">MapCoder-Lite</a></td><td class="y">2025</td><td>여러 에이전트가 하던 코딩을 7B 모델 하나로 증류.</td></tr>
+            <tr><td colspan="3"><b>교수님의 IBM 시절 기반 논문</b></td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/1805.06085" target="_blank" rel="noopener">PACT</a></td><td class="y">2018</td><td>활성화를 자르는 범위를 학습으로 정해 4비트 이하 QAT. 지금도 많이 인용된다.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/1807.06964" target="_blank" rel="noopener">Bridging the Accuracy Gap for 2-bit QNN</a></td><td class="y">2018</td><td>가중치·활성화 2비트에서 정확도 차이 줄이기.</td></tr>
+            <tr><td><a class="link-u" href="https://arxiv.org/abs/1812.08011" target="_blank" rel="noopener">Training DNNs with 8-bit Floating Point</a></td><td class="y">NeurIPS 2018</td><td>8비트 부동소수점 학습을 처음으로 보였다. 지금 FP8 학습의 원조 격.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">arXiv에서 저자명으로 찾은 목록이라 동명이인 논문(ReRAM 등)은 뺐다. 연구실 전체 목록은 교수님 홈페이지의 Google Scholar 링크가 정확하다. 2026년 표기 논문 중 학회가 비어 있는 건 아직 심사 중일 수 있다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band rise" id="bridge">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">05</div>
+      <div>
+        <h2>지금 하는 일과 잇기</h2>
+        <p class="lead">RAG는 검색 모델 + 긴 프롬프트 + 생성 모델이다. 셋 다 이 페이지의 기법이 그대로 붙는다.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <h3>논문 주제 후보<small>2학기에 고를 때</small></h3>
+      <ul class="rule">
+        <li><b>검색 모델 양자화.</b> 임베딩 모델과 리랭커를 8·4비트로 줄이면 검색 품질(Recall@k)과 비용이 어떻게 바뀌나. 생성 모델 연구는 많은데 검색 쪽은 적다.</li>
+        <li><b>RAG 문서의 KV 재사용.</b> 자주 쓰이는 문서 조각의 KV 캐시를 미리 만들어 두고 재사용하면 첫 토큰 시간이 얼마나 줄고 답 품질은 유지되나. 프리픽스 캐시, KV 압축과 바로 이어진다.</li>
+        <li><b>긴 검색 결과의 KV 압축.</b> 검색 결과를 많이 넣을수록 KV가 커진다. 질문과 관련 없는 문서 토큰부터 버리는 방식(InfiniPot·BeaconKV 계열)을 RAG에 맞춰 본다.</li>
+        <li><b>양자화된 생성 모델의 근거 충실도.</b> 4비트 모델이 검색 문서를 덜 따르거나 지어내는 비율이 늘어나는지. 연구실의 QDPO, ReQAT 관찰과 닮은 질문이다.</li>
+      </ul>
+
+      <h3>손으로 해 볼 것<small>12월 ~ 2월</small></h3>
+      <ol class="step">
+        <li><b>작은 모델 양자화 비교.</b> 1~8B 오픈 모델 하나를 16비트, AWQ 4비트, FP8로 vLLM에 띄워 처리량·TTFT·메모리를 재고, 같은 질문 50개로 답 품질을 비교한다. 면접 페이지 05 실습의 양자화 실험을 키운 버전이다.</li>
+        <li><b>KV 캐시 크기 직접 계산.</b> 모델 설정 파일의 층 수·KV 헤드 수·헤드 크기로 토큰당 KV 크기를 계산하고, vLLM 로그에 나오는 KV 블록 수와 맞춰 본다.</li>
+        <li><b>BeaconKV 코드 돌려 보기.</b> 연구실 코드가 공개돼 있다. 돌려 보고 README 수준으로 한 쪽 요약을 써 두면 컨택 메일에 쓸 수 있다.</li>
+        <li><b>엔트로피 찍어 보기.</b> 16비트와 4비트 모델로 같은 답을 만들면서 토큰마다 확률 분포의 엔트로피를 기록한다. 어디서 두 모델이 갈라지는지 보면 ReQAT의 관찰을 직접 확인하게 된다.</li>
+      </ol>
+
+      <h3>교수님 컨택 전에<small>2기</small></h3>
+      <ul class="rule">
+        <li><b>특수대학원생 지도 여부를 먼저 여쭙는다.</b> 연구실 모집 안내는 석사·박사(통합과정 전액 지원)만 적혀 있고 파트타임 언급이 없다. 이 대학원 석사논문 33편 중 지도 기록도 아직 없다.</li>
+        <li><b>최근 논문 두 편을 한 문단씩.</b> 위 4단계 논문 중 RAG와 닿는 것(BeaconKV, InfiniPot, LFQ)을 골라 「읽었고, 이걸 RAG에 이렇게 붙여 보고 싶다」로 쓴다.</li>
+        <li><b>가진 것을 보여 준다.</b> 손으로 해 본 측정 결과 한 장. 회사 내부 내용은 빼고 오픈 모델로 한 것만.</li>
+        <li><b>어려우면</b> 김태욱 교수님 쪽에서 「RAG의 비용·속도 최적화」로 같은 주제를 잡는다(<a class="link-u" href="grad_plan.html">연구 방향 페이지</a>).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band band-last rise" id="src">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">06</div>
+      <div>
+        <h2>근거</h2>
+      </div>
+    </div>
+    <div class="sec-body">
+      <ul class="src">
+        <li><a class="link-u" href="https://jchoi-hyu.github.io" target="_blank" rel="noopener">최정욱 교수 홈페이지</a> — AIHA Lab, 연구 분야(양자화·가지치기, 저전력 신경망 프로세서, 메모리 안 연산), IBM 왓슨 연구소 경력, 모집 안내.</li>
+        <li><a class="link-u" href="https://arxiv.org/search/?query=Jungwook+Choi&amp;searchtype=author" target="_blank" rel="noopener">arXiv 저자 검색</a> — 논문 제목·저자는 arXiv API(export.arxiv.org)로 2026-11-30 확인. 학회는 주로 arXiv 주석 기준이고, Jacob 2018(CVPR)처럼 주석에 없는 몇 편은 널리 알려진 게재처를 적었다.</li>
+        <li><a class="link-u" href="https://hanlab.mit.edu/courses/2024-fall-65940" target="_blank" rel="noopener">MIT 6.5940 TinyML and Efficient Deep Learning</a> — 개념 정리용 무료 강의.</li>
+        <li>KV 캐시 계산은 Llama 3 8B 공개 설정(32층, KV 헤드 8, 헤드 크기 128), H100 SXM 대역폭 약 3.35TB/s 기준의 어림값이다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">개인용 · 검색 비노출</div>
+</footer>
+
+<script>
+(function () {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rise").forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
