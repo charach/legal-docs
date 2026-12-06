@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAFDFD">
+<link rel="icon" href="../assets/img/favicon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/favicon/apple-touch-icon.png">
+<title>스타트업 기본기 · 책과 강의</title>
+<link rel="stylesheet" href="../assets/css/summer.css">
+<style>
+  .stamp { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+  .hero h1 { max-width: 16ch; }
+  .sec-body h3 { margin: 48px 0 6px; }
+  .sec-body h3:first-child { margin-top: 0; }
+  .sec-body h3 small { font-size: 13px; font-weight: 400; color: var(--ink-2); margin-left: 8px; letter-spacing: 0; }
+  .sec-body p.note { font-size: 14px; color: var(--ink-2); margin: 10px 0 0; max-width: 72ch; }
+  .sec-body p.note b { color: var(--ink); }
+  .sec-body p.sub { font-size: 14.5px; color: var(--ink-2); margin: 0 0 14px; max-width: 72ch; }
+  .rule { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: 76ch; }
+  .rule li { padding: 12px 0; font-size: 15px; border-bottom: 1px solid var(--line); }
+  .rule li b { font-weight: 600; }
+  ol.rule { counter-reset: r; }
+  ol.rule li { counter-increment: r; padding-left: 34px; position: relative; }
+  ol.rule li::before { content: counter(r, decimal-leading-zero); position: absolute; left: 0; top: 13px; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 48px; }
+  .cols > div { min-width: 0; }
+  /* 책장 */
+  .bar { position: sticky; top: 56px; z-index: 20; background: rgba(250,253,253,.96); border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  .bar .in { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 10px 0; }
+  .chip { font: inherit; font-size: 13px; padding: 6px 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 6px; cursor: pointer; min-height: 34px; }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .bar .cnt { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+  .area + .area { margin-top: 52px; }
+  .bk { display: grid; grid-template-columns: 28px minmax(0,1.15fr) minmax(0,1.6fr) 116px; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .bk input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); }
+  .bk .t { font-size: 16px; font-weight: 600; line-height: 1.45; }
+  .bk .t a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .bk .t a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .bk .a { font-size: 13px; color: var(--ink-2); margin-top: 3px; line-height: 1.5; }
+  .bk .w { font-size: 14.5px; line-height: 1.65; }
+  .bk .w small { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 4px; }
+  .bk .s { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; text-align: right; padding-top: 3px; }
+  .bk .s.now { color: var(--accent); font-weight: 600; }
+  .bk.done .t, .bk.done .w { color: var(--ink-2); }
+  .bk.done .t a { text-decoration: line-through; }
+  [hidden] { display: none !important; }
+  .src { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .src li { padding: 11px 0; font-size: 14.5px; border-bottom: 1px solid var(--line); line-height: 1.6; }
+  .src li span { color: var(--ink-2); }
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: 1fr; }
+    .bk { grid-template-columns: 28px 1fr; gap: 4px 12px; }
+    .bk .w { grid-column: 2; } .bk .s { grid-column: 2; text-align: left; }
+    .bar { position: static; } .bar .cnt { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="inner">
+    <span class="crumb"><a class="home" href="../index.html">ttomstudio</a><span class="sep" aria-hidden="true">/</span><a class="brand" href="index.html">Personal</a></span>
+    <div class="links">
+      <a href="#order">순서</a>
+      <a href="#idea">아이디어</a>
+      <a href="#shelf">책장</a>
+      <a href="#lect">강의</a>
+      <a href="#memo">메모</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="stamp"><span class="eyebrow">스타트업 · 기본기 · 2026-12-06 정리</span></div>
+    <h1>스타트업 기본기<br>책과 강의</h1>
+    <p class="lead">아이디어가 아직 없는 단계에서 시작해, 검증 · 제품 · 디자인 · 마케팅 · 경영 · 투자까지 읽을 책 39권과 강의를 겹치지 않게 한 줄씩 정리했다. 전부 읽으라는 목록이 아니다. 지금 단계의 것만 읽고, 나머지는 그 일이 닥쳤을 때 꺼낸다.</p>
+  </div>
+  <div class="wrap">
+    <svg class="hero-wave" viewBox="0 0 1080 64" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,42 C120,42 150,18 270,18 C390,18 420,42 540,42 C660,42 690,18 810,18 C930,18 960,42 1080,42"/>
+      <path class="accent" d="M0,52 C120,52 150,30 270,30 C390,30 420,52 540,52 C660,52 690,30 810,30 C930,30 960,52 1080,52"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section class="band rise" id="order">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">01</div>
+      <div>
+        <h2>지금 읽을 순서</h2>
+        <p class="lead">아이디어가 없는 지금은 여섯 가지면 된다. 나머지는 실제로 뭔가 만들기 시작한 뒤에 읽어야 와닿는다.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <ol class="rule">
+        <li><b>폴 그레이엄 에세이 네 편</b> — 「How to Get Startup Ideas」부터. 무료, 하루면 읽는다.</li>
+        <li><b>『제로 투 원』</b> — 어떤 아이디어가 할 만한지에 대한 기준을 세운다.</li>
+        <li><b>The Mom Test</b> — 사람을 만나 묻는 법. 이 책을 읽고 나서 인터뷰를 시작한다.</li>
+        <li><b>『린 스타트업』</b> — 만들고 · 재고 · 배우는 순서와 용어.</li>
+        <li><b>『아이디어 불패』</b> — 만들기 전에 수요를 숫자로 확인하는 도구들.</li>
+        <li><b>『일의 언어』</b> — 찾은 문제를 「고객이 시키려는 일」로 다시 적어 본다.</li>
+      </ol>
+      <p class="note">YC 강의를 보고 있다면 「How to Get and Evaluate Startup Ideas」 한 편을 이 순서 맨 앞에 끼운다. 책은 한 달에 두 권쯤이면 석 달에 끝난다.</p>
+    </div>
+  </div>
+</section>
+<section class="band rise" id="idea">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">02</div>
+      <div>
+        <h2>아이디어 만드는 법</h2>
+        <p class="lead">아이디어는 떠올리는 것이 아니라 알아채는 것이다. 문제를 모으고, 사람에게 묻고, 싸게 확인하는 순서로 간다.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <h3>원칙 <small>폴 그레이엄 「How to Get Startup Ideas」</small></h3>
+      <ul class="rule">
+        <li><b>아이디어를 생각해 내려 하지 말고 문제를 찾는다.</b> 가장 좋은 것은 내가 직접 겪는 문제다.</li>
+        <li><b>좋은 아이디어의 세 조건.</b> 창업자 본인이 원하고, 본인이 만들 수 있고, 다른 사람은 아직 할 만하다고 보지 않는 것.</li>
+        <li><b>미래에 살고, 거기서 빠진 것을 만든다.</b> 어떤 분야의 맨 앞에 있으면 빠진 것이 보인다.</li>
+        <li><b>귀찮고 지루한 일을 피하지 않는다.</b> 다들 피하는 번거로운 문제에 기회가 남아 있다(Schlep Blindness).</li>
+      </ul>
+
+      <h3>출발점 일곱 가지 <small>YC 재러드 프리드먼 강의 · 강의에서 든 순서</small></h3>
+      <ol class="rule">
+        <li><b>팀이 깊이 아는 분야</b>에서 시작한다.</li>
+        <li><b>직접 겪은 문제</b>에서 시작한다.</li>
+        <li><b>있었으면 하는 것</b>을 만든다. 왜 아직 없는지부터 확인한다.</li>
+        <li><b>최근에 세상이 바뀐 것</b>을 본다. 새 기술 · 규제 · 습관이 옛 전제를 깨는 곳.</li>
+        <li><b>최근 잘된 회사의 새 변형</b>을 찾는다. 다른 시장 · 다른 고객.</li>
+        <li><b>분야를 하나 정해 사람들에게 묻는다.</b> 그들의 문제를 인터뷰로 캔다.</li>
+        <li><b>크고 분명히 망가진 산업</b>을 찾는다.</li>
+      </ol>
+
+      <div class="cols">
+        <div>
+          <h3>고를 때 묻는 열 가지 <small>같은 강의</small></h3>
+          <ul class="rule">
+            <li>팀이 이 아이디어와 맞는가</li>
+            <li>시장이 지금 크거나, 커질 것인가</li>
+            <li>문제가 아프고 마땅한 대안이 없는가</li>
+            <li>경쟁자가 있는가, 나만의 통찰이 있는가</li>
+            <li>나나 내 주변이 실제로 원하는가</li>
+            <li>최근의 변화 덕에 가능해졌거나 급해졌는가</li>
+            <li>다른 시장에서 증명된 비슷한 회사가 있는가</li>
+            <li>몇 년을 붙들 만큼 흥미가 가는가</li>
+            <li>사람 수에 비례하지 않고 커지는 사업인가</li>
+            <li>성공 사례가 자주 나오는 영역인가</li>
+          </ul>
+        </div>
+        <div>
+          <h3>흔한 실수 넷 · 오해 셋 <small>같은 강의</small></h3>
+          <ul class="rule">
+            <li><b>실수</b> · 문제 없이 기술부터 만든다</li>
+            <li><b>실수</b> · 그럴듯하지만 구조적으로 안 풀리는 아이디어에 빠진다</li>
+            <li><b>실수</b> · 따져 보지 않고 첫 아이디어에 뛰어든다</li>
+            <li><b>실수</b> · 완벽한 아이디어를 기다리다 시작을 못 한다</li>
+            <li><b>오해</b> · 시작하기 어려운 아이디어는 나쁘다 → 어려움이 경쟁자를 걸러 준다</li>
+            <li><b>오해</b> · 지루한 분야는 나쁘다 → 덜 파헤쳐진 곳이다</li>
+            <li><b>오해</b> · 경쟁자가 있으면 나쁘다 → 문제가 진짜라는 증거다</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>4주 루틴 <small>위 내용을 일정으로 옮긴 제안</small></h3>
+      <ol class="rule">
+        <li><b>1주 · 문제 노트.</b> 매일 세 개씩 적는다. 불편했던 것, 반복하는 것, 돈이나 시간을 쓰는 것. 평가하지 않는다. 일주일이면 스무 개쯤 모인다.</li>
+        <li><b>2주 · 다섯 개로 줄인다.</b> 각각 누가 겪는지, 얼마나 자주인지, 지금은 어떻게 해결하는지를 적는다. 「고객이 시키려는 일」 한 문장으로 다시 쓴다(『일의 언어』). 위 열 가지 질문으로 거른다.</li>
+        <li><b>3주 · 사람을 만난다.</b> 문제 하나에 다섯 명. 내 아이디어는 말하지 않고, 지난번에 그 일이 생겼을 때 실제로 어떻게 했는지를 묻는다(The Mom Test).</li>
+        <li><b>4주 · 하나를 싸게 확인한다.</b> 소개 페이지 하나, 가짜 문, 손으로 대신 해 주기 가운데 하나로 수요를 본다. 시작하기 전에 「몇 명이 신청하면 계속한다」는 숫자를 정해 둔다(『아이디어 불패』).</li>
+      </ol>
+      <p class="note"><b>문제를 찾을 곳.</b> 지금 하는 일(검색 · RAG, 시스템 백엔드), 지구력 운동(철인3종과 마라톤 기록, 러닝화 고르기), 가족이 하는 일(이모티콘 사업), 최근에 직접 헤맨 일(대학원 정보 찾기). 이 사이트에 이미 정리해 둔 주제들이 그대로 후보다.</p>
+    </div>
+  </div>
+</section>
+<section class="band rise" id="shelf">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">03</div>
+      <div>
+        <h2>분야별 책장</h2>
+        <p class="lead">39권. 제목을 누르면 교보문고 검색(무료 온라인 책은 본문)이 열린다. 오른쪽은 읽을 때다. 읽은 책은 체크해 두면 이 기기에 남는다.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="bar"><div class="in"><button class="chip" type="button" data-s="all" aria-pressed="true">전체</button><button class="chip" type="button" data-s="now" aria-pressed="false">지금</button><button class="chip" type="button" data-s="build" aria-pressed="false">만들기 시작하면</button><button class="chip" type="button" data-s="sell" aria-pressed="false">고객이 생기면</button><button class="chip" type="button" data-s="co" aria-pressed="false">회사가 되면</button><button class="chip" type="button" data-s="any" aria-pressed="false">쉬어갈 때</button><span class="cnt" id="cnt"></span></div></div>
+      <div class="area" data-area="idea">
+        <h3>아이디어 · 방향 <small>6권</small></h3>
+        <p class="sub">무엇을 할지 고르는 눈. 아이디어가 없는 지금 읽는 책이 여기에 몰려 있다.</p>
+        <div class="bk" data-s="now" data-id="pg">
+          <input type="checkbox" id="b-pg" aria-label="해커와 화가 읽음">
+          <div><div class="t"><a href="https://paulgraham.com/articles.html" target="_blank" rel="noopener">『해커와 화가』</a></div><div class="a">폴 그레이엄 · Hackers &amp; Painters · 에세이는 paulgraham.com</div></div>
+          <div class="w">YC를 만든 사람의 글. 책보다 에세이가 먼저다 — 「How to Get Startup Ideas」「Do Things That Don&#x27;t Scale」「Schlep Blindness」「Startup = Growth」 네 편부터.<small>에세이 무료</small></div>
+          <div class="s now">지금</div>
+        </div>
+        <div class="bk" data-s="now" data-id="zero">
+          <input type="checkbox" id="b-zero" aria-label="제로 투 원 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%A0%9C%EB%A1%9C%20%ED%88%AC%20%EC%9B%90%20%ED%94%BC%ED%84%B0%20%ED%8B%B8" target="_blank" rel="noopener">『제로 투 원』</a></div><div class="a">피터 틸 · 블레이크 매스터스 · Zero to One</div></div>
+          <div class="w">어떤 아이디어가 할 만한가. 경쟁하지 말고 작은 시장을 독점하라는 관점. 얇다.</div>
+          <div class="s now">지금</div>
+        </div>
+        <div class="bk" data-s="now" data-id="jtbd">
+          <input type="checkbox" id="b-jtbd" aria-label="일의 언어 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%9D%BC%EC%9D%98%20%EC%96%B8%EC%96%B4%20%ED%81%B4%EB%A0%88%EC%9D%B4%ED%8A%BC%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%85%90%EC%8A%A8%20%EC%99%B8" target="_blank" rel="noopener">『일의 언어』</a></div><div class="a">클레이튼 크리스텐슨 외 · Competing Against Luck</div></div>
+          <div class="w">사람은 제품을 사는 게 아니라 어떤 일을 시키려고 「고용」한다. 문제를 찾는 틀로 쓴다.</div>
+          <div class="s now">지금</div>
+        </div>
+        <div class="bk" data-s="now" data-id="dilemma">
+          <input type="checkbox" id="b-dilemma" aria-label="혁신기업의 딜레마 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%ED%98%81%EC%8B%A0%EA%B8%B0%EC%97%85%EC%9D%98%20%EB%94%9C%EB%A0%88%EB%A7%88%20%ED%81%B4%EB%A0%88%EC%9D%B4%ED%8A%BC%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%85%90%EC%8A%A8" target="_blank" rel="noopener">『혁신기업의 딜레마』</a></div><div class="a">클레이튼 크리스텐슨 · The Innovator&#x27;s Dilemma</div></div>
+          <div class="w">잘하는 큰 회사가 왜 작은 시장을 놓치는가. 틈이 어디에 생기는지 보는 책.</div>
+          <div class="s now">지금</div>
+        </div>
+        <div class="bk" data-s="now" data-id="ideas">
+          <input type="checkbox" id="b-ideas" aria-label="탁월한 아이디어는 어디서 오는가 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%ED%83%81%EC%9B%94%ED%95%9C%20%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%EB%8A%94%20%EC%96%B4%EB%94%94%EC%84%9C%20%EC%98%A4%EB%8A%94%EA%B0%80%20%EC%8A%A4%ED%8B%B0%EB%B8%90%20%EC%A1%B4%EC%8A%A8" target="_blank" rel="noopener">『탁월한 아이디어는 어디서 오는가』</a></div><div class="a">스티븐 존슨 · Where Good Ideas Come From</div></div>
+          <div class="w">좋은 아이디어는 번쩍 떠오르지 않고 오래 묵은 생각들이 만나서 나온다. 가볍게 읽는다.</div>
+          <div class="s now">지금</div>
+        </div>
+        <div class="bk" data-s="now" data-id="mit">
+          <input type="checkbox" id="b-mit" aria-label="MIT 스타트업 바이블 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=MIT%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EB%B0%94%EC%9D%B4%EB%B8%94%20%EB%B9%8C%20%EC%98%AC%EB%A0%9B" target="_blank" rel="noopener">『MIT 스타트업 바이블』</a></div><div class="a">빌 올렛 · Disciplined Entrepreneurship</div></div>
+          <div class="w">고객 고르기부터 가격·영업까지 24단계. 전 분야를 한 번 훑는 지도로 쓴다.</div>
+          <div class="s now">지금</div>
+        </div>
+      </div>
+      <div class="area" data-area="cust">
+        <h3>고객 · 검증 <small>6권</small></h3>
+        <p class="sub">만들기 전에 싸게 확인하는 법. 고객과 이야기하는 기술이 전부다.</p>
+        <div class="bk" data-s="now" data-id="mom">
+          <input type="checkbox" id="b-mom" aria-label="The Mom Test 읽음">
+          <div><div class="t"><a href="https://momtestbook.com/" target="_blank" rel="noopener">The Mom Test</a></div><div class="a">롭 피츠패트릭</div></div>
+          <div class="w">내 아이디어를 말하지 않고 상대의 과거 행동을 묻는 인터뷰 법. 얇아서 영어로도 읽을 만하다.<small>한국어판은 찾지 못함</small></div>
+          <div class="s now">지금</div>
+        </div>
+        <div class="bk" data-s="now" data-id="lean">
+          <input type="checkbox" id="b-lean" aria-label="린 스타트업 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%B0%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%97%90%EB%A6%AD%20%EB%A6%AC%EC%8A%A4" target="_blank" rel="noopener">『린 스타트업』</a></div><div class="a">에릭 리스 · The Lean Startup</div></div>
+          <div class="w">MVP · 피벗 · 만들고 재고 배운다. 업계 공용어가 여기서 나왔다.</div>
+          <div class="s now">지금</div>
+        </div>
+        <div class="bk" data-s="now" data-id="right">
+          <input type="checkbox" id="b-right" aria-label="아이디어 불패 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%20%EB%B6%88%ED%8C%A8%20%EC%95%8C%EB%B2%A0%EB%A5%B4%ED%86%A0%20%EC%82%AC%EB%B3%B4%EC%9D%B4%EC%95%84" target="_blank" rel="noopener">『아이디어 불패』</a></div><div class="a">알베르토 사보이아 · The Right It</div></div>
+          <div class="w">만들기 전에 가짜 문 · 수작업 흉내로 수요를 숫자로 확인한다(프리토타입).</div>
+          <div class="s now">지금</div>
+        </div>
+        <div class="bk" data-s="build" data-id="running">
+          <input type="checkbox" id="b-running" aria-label="Running Lean 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=Running%20Lean%20%EC%95%A0%EC%8B%9C%20%EB%AA%A8%EB%A6%AC%EC%95%84" target="_blank" rel="noopener">Running Lean</a></div><div class="a">애시 모리아</div></div>
+          <div class="w">린 캔버스 한 장에 사업을 적고, 위험한 가정부터 순서대로 깬다.<small>한국어판 확인 못 함</small></div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+        <div class="bk" data-s="build" data-id="sprint">
+          <input type="checkbox" id="b-sprint" aria-label="스프린트 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8%20%EC%A0%9C%EC%9D%B4%ED%81%AC%20%EB%83%85%20%EC%99%B8" target="_blank" rel="noopener">『스프린트』</a></div><div class="a">제이크 냅 외 · Sprint</div></div>
+          <div class="w">닷새 동안 문제 정의 · 스케치 · 프로토타입 · 사용자 테스트까지. 구글 벤처스 방식.</div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+        <div class="bk" data-s="build" data-id="bmg">
+          <input type="checkbox" id="b-bmg" aria-label="비즈니스 모델의 탄생 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%20%EB%AA%A8%EB%8D%B8%EC%9D%98%20%ED%83%84%EC%83%9D%20%EC%95%8C%EB%A0%89%EC%82%B0%EB%8D%94%20%EC%98%A4%EC%8A%A4%ED%84%B0%EC%99%88%EB%8D%94" target="_blank" rel="noopener">『비즈니스 모델의 탄생』</a></div><div class="a">알렉산더 오스터왈더 · 예스 피뉴르 · Business Model Generation</div></div>
+          <div class="w">아홉 칸 캔버스. 누구에게 무엇을 어떻게 팔아 돈을 버는지 한 장에 그린다.</div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+      </div>
+      <div class="area" data-area="prod">
+        <h3>제품 · 기획 <small>4권</small></h3>
+        <p class="sub">무엇을 먼저 만들고 무엇을 안 만들지.</p>
+        <div class="bk" data-s="build" data-id="insp">
+          <input type="checkbox" id="b-insp" aria-label="인스파이어드 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%EB%93%9C%20%EB%A7%88%ED%8B%B0%20%EC%BC%80%EC%9D%B4%EA%B1%B4" target="_blank" rel="noopener">『인스파이어드』</a></div><div class="a">마티 케이건 · INSPIRED</div></div>
+          <div class="w">제품 관리의 교과서. 기능 목록이 아니라 문제를 푸는 팀이 일하는 방식.</div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+        <div class="bk" data-s="build" data-id="hook">
+          <input type="checkbox" id="b-hook" aria-label="훅 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%ED%9B%85%20%EB%8B%88%EB%A5%B4%20%EC%9D%B4%EC%96%84" target="_blank" rel="noopener">『훅』</a></div><div class="a">니르 이얄 · Hooked</div></div>
+          <div class="w">계기 · 행동 · 보상 · 투자. 다시 찾게 되는 제품의 고리.</div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+        <div class="bk" data-s="build" data-id="shape">
+          <input type="checkbox" id="b-shape" aria-label="Shape Up 읽음">
+          <div><div class="t"><a href="https://basecamp.com/shapeup" target="_blank" rel="noopener">Shape Up</a></div><div class="a">라이언 싱어 (Basecamp)</div></div>
+          <div class="w">6주 단위로 일을 자르고, 기한은 고정하고 범위를 줄인다. 작은 팀의 개발 운영.<small>무료 온라인 · 영어</small></div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+        <div class="bk" data-s="sell" data-id="la">
+          <input type="checkbox" id="b-la" aria-label="린 분석 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%B0%20%EB%B6%84%EC%84%9D%20%EC%95%A8%EB%A6%AC%EC%8A%A4%ED%85%8C%EC%96%B4%20%ED%81%AC%EB%A1%A4" target="_blank" rel="noopener">『린 분석』</a></div><div class="a">앨리스테어 크롤 · 벤저민 요스코비츠 · Lean Analytics</div></div>
+          <div class="w">단계마다 지금 볼 숫자 하나(OMTM)를 고르는 법.</div>
+          <div class="s">고객이 생기면</div>
+        </div>
+      </div>
+      <div class="area" data-area="design">
+        <h3>디자인 · UX <small>4권</small></h3>
+        <p class="sub">개발자가 화면을 덜 어색하게, 쓰기 쉽게 만드는 데 필요한 만큼.</p>
+        <div class="bk" data-s="build" data-id="norman">
+          <input type="checkbox" id="b-norman" aria-label="디자인과 인간 심리 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EB%94%94%EC%9E%90%EC%9D%B8%EA%B3%BC%20%EC%9D%B8%EA%B0%84%20%EC%8B%AC%EB%A6%AC%20%EB%8F%84%EB%84%90%EB%93%9C%20%EB%85%B8%EB%A8%BC" target="_blank" rel="noopener">『디자인과 인간 심리』</a></div><div class="a">도널드 노먼 · The Design of Everyday Things</div></div>
+          <div class="w">문 손잡이로 배우는 사용성. 사람이 헷갈리면 설계가 틀린 것이다.</div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+        <div class="bk" data-s="build" data-id="krug">
+          <input type="checkbox" id="b-krug" aria-label="사용자를 생각하게 하지 마! 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A5%BC%20%EC%83%9D%EA%B0%81%ED%95%98%EA%B2%8C%20%ED%95%98%EC%A7%80%20%EB%A7%88%21%20%EC%8A%A4%ED%8B%B0%EB%B8%8C%20%ED%81%AC%EB%A3%A9" target="_blank" rel="noopener">『사용자를 생각하게 하지 마!』</a></div><div class="a">스티브 크룩 · Don&#x27;t Make Me Think</div></div>
+          <div class="w">웹 · 앱 사용성의 얇은 고전. 혼자 하는 사용성 테스트 방법이 들어 있다.</div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+        <div class="bk" data-s="build" data-id="nondes">
+          <input type="checkbox" id="b-nondes" aria-label="디자이너가 아닌 사람들을 위한 디자인북 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EB%94%94%EC%9E%90%EC%9D%B4%EB%84%88%EA%B0%80%20%EC%95%84%EB%8B%8C%20%EC%82%AC%EB%9E%8C%EB%93%A4%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%94%94%EC%9E%90%EC%9D%B8%EB%B6%81%20%EB%A1%9C%EB%B9%88%20%EC%9C%8C%EB%A6%AC%EC%97%84%EC%8A%A4" target="_blank" rel="noopener">『디자이너가 아닌 사람들을 위한 디자인북』</a></div><div class="a">로빈 윌리엄스 · The Non-Designer&#x27;s Design Book</div></div>
+          <div class="w">근접 · 정렬 · 반복 · 대비 네 원칙. 문서와 화면이 바로 정돈된다.</div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+        <div class="bk" data-s="build" data-id="rui">
+          <input type="checkbox" id="b-rui" aria-label="Refactoring UI 읽음">
+          <div><div class="t"><a href="https://www.refactoringui.com/" target="_blank" rel="noopener">Refactoring UI</a></div><div class="a">애덤 와탄 · 스티브 쇼거</div></div>
+          <div class="w">간격 · 색 · 글자 크기를 규칙으로 정하는 법. 개발자를 위한 UI 실전서.<small>한국어판 확인 못 함</small></div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+      </div>
+      <div class="area" data-area="grow">
+        <h3>마케팅 · 성장 · 영업 <small>7권</small></h3>
+        <p class="sub">만든 것을 알리고 파는 일. 고객이 몇 명이라도 생긴 뒤에 읽어야 와닿는다.</p>
+        <div class="bk" data-s="sell" data-id="chasm">
+          <input type="checkbox" id="b-chasm" aria-label="캐즘 마케팅 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%BA%90%EC%A6%98%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EC%A0%9C%ED%94%84%EB%A6%AC%20%EB%AC%B4%EC%96%B4" target="_blank" rel="noopener">『캐즘 마케팅』</a></div><div class="a">제프리 무어 · Crossing the Chasm</div></div>
+          <div class="w">초기 사용자에서 대중 시장으로 넘어가는 틈. 기술 제품이면 꼭 만난다.</div>
+          <div class="s">고객이 생기면</div>
+        </div>
+        <div class="bk" data-s="sell" data-id="pos">
+          <input type="checkbox" id="b-pos" aria-label="포지셔닝 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%ED%8F%AC%EC%A7%80%EC%85%94%EB%8B%9D%20%EC%95%8C%20%EB%A6%AC%EC%8A%A4" target="_blank" rel="noopener">『포지셔닝』</a></div><div class="a">알 리스 · 잭 트라우트 · Positioning</div></div>
+          <div class="w">고객 머릿속 어느 자리를 차지할 것인가. 짧고 오래된 고전.</div>
+          <div class="s">고객이 생기면</div>
+        </div>
+        <div class="bk" data-s="sell" data-id="traction">
+          <input type="checkbox" id="b-traction" aria-label="Traction 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=Traction%20%EA%B0%80%EB%B8%8C%EB%A6%AC%EC%97%98%20%EC%99%80%EC%9D%B8%EB%B2%84%EA%B7%B8" target="_blank" rel="noopener">Traction</a></div><div class="a">가브리엘 와인버그 · 저스틴 메어스</div></div>
+          <div class="w">고객을 얻는 채널 19가지와 그중 하나를 고르는 방법(불스아이).<small>한국어판 확인 못 함</small></div>
+          <div class="s">고객이 생기면</div>
+        </div>
+        <div class="bk" data-s="sell" data-id="hg">
+          <input type="checkbox" id="b-hg" aria-label="진화된 마케팅 그로스 해킹 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%A7%84%ED%99%94%EB%90%9C%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EA%B7%B8%EB%A1%9C%EC%8A%A4%20%ED%95%B4%ED%82%B9%20%EC%85%98%20%EC%97%98%EB%A6%AC%EC%8A%A4" target="_blank" rel="noopener">『진화된 마케팅 그로스 해킹』</a></div><div class="a">션 엘리스 · 모건 브라운 · Hacking Growth</div></div>
+          <div class="w">실험을 매주 돌려 성장시키는 팀의 운영법. 「그로스 해커」라는 말을 만든 사람의 책.</div>
+          <div class="s">고객이 생기면</div>
+        </div>
+        <div class="bk" data-s="sell" data-id="stick">
+          <input type="checkbox" id="b-stick" aria-label="스틱! 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%A4%ED%8B%B1%21%20%EC%B9%A9%20%ED%9E%88%EC%8A%A4" target="_blank" rel="noopener">『스틱!』</a></div><div class="a">칩 히스 · 댄 히스 · Made to Stick</div></div>
+          <div class="w">기억에 남는 메시지의 여섯 조건. 소개 글과 발표에 바로 쓴다.</div>
+          <div class="s">고객이 생기면</div>
+        </div>
+        <div class="bk" data-s="sell" data-id="fsales">
+          <input type="checkbox" id="b-fsales" aria-label="Founding Sales 읽음">
+          <div><div class="t"><a href="https://www.foundingsales.com/" target="_blank" rel="noopener">Founding Sales</a></div><div class="a">피트 카잔지</div></div>
+          <div class="w">영업 경험 없는 창업자가 직접 하는 B2B 영업.<small>무료 온라인 · 영어</small></div>
+          <div class="s">고객이 생기면</div>
+        </div>
+        <div class="bk" data-s="sell" data-id="price">
+          <input type="checkbox" id="b-price" aria-label="프라이싱 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%ED%94%84%EB%9D%BC%EC%9D%B4%EC%8B%B1%20%ED%97%A4%EB%A5%B4%EB%A7%8C%20%EC%A7%80%EB%AA%AC" target="_blank" rel="noopener">『프라이싱』</a></div><div class="a">헤르만 지몬 · Confessions of the Pricing Man</div></div>
+          <div class="w">가격은 원가가 아니라 고객이 느끼는 가치에서 정한다.</div>
+          <div class="s">고객이 생기면</div>
+        </div>
+      </div>
+      <div class="area" data-area="team">
+        <h3>팀 · 경영 <small>7권</small></h3>
+        <p class="sub">사람을 뽑고 회사를 굴리는 일. 혼자일 때는 뒤로 미뤄도 된다.</p>
+        <div class="bk" data-s="build" data-id="kwon">
+          <input type="checkbox" id="b-kwon" aria-label="권도균의 스타트업 경영 수업 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EA%B6%8C%EB%8F%84%EA%B7%A0%EC%9D%98%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EA%B2%BD%EC%98%81%20%EC%88%98%EC%97%85%20%EA%B6%8C%EB%8F%84%EA%B7%A0" target="_blank" rel="noopener">『권도균의 스타트업 경영 수업』</a></div><div class="a">권도균</div></div>
+          <div class="w">한국 환경에서 초기 창업자가 겪는 일. 프라이머 대표가 썼다. 국내 책 중 먼저 읽는다.</div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+        <div class="bk" data-s="now" data-id="rework">
+          <input type="checkbox" id="b-rework" aria-label="리워크 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%AC%EC%9B%8C%ED%81%AC%20%EC%A0%9C%EC%9D%B4%EC%8A%A8%20%ED%94%84%EB%9D%BC%EC%9D%B4%EB%93%9C" target="_blank" rel="noopener">『리워크』</a></div><div class="a">제이슨 프라이드 · 데이비드 하이네마이어 핸슨 · Rework</div></div>
+          <div class="w">투자 없이 작게, 오래 가는 길. 실리콘밸리식과 다른 관점을 하나 가져 둔다.</div>
+          <div class="s now">지금</div>
+        </div>
+        <div class="bk" data-s="co" data-id="hard">
+          <input type="checkbox" id="b-hard" aria-label="하드씽 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%ED%95%98%EB%93%9C%EC%94%BD%20%EB%B2%A4%20%ED%98%B8%EB%A1%9C%EC%9C%84%EC%B8%A0" target="_blank" rel="noopener">『하드씽』</a></div><div class="a">벤 호로위츠 · The Hard Thing About Hard Things</div></div>
+          <div class="w">해고 · 자금난 · 강등 같은 답 없는 결정들. 회사를 운영해 본 사람의 기록.</div>
+          <div class="s">회사가 되면</div>
+        </div>
+        <div class="bk" data-s="co" data-id="hom">
+          <input type="checkbox" id="b-hom" aria-label="하이 아웃풋 매니지먼트 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%ED%95%98%EC%9D%B4%20%EC%95%84%EC%9B%83%ED%92%8B%20%EB%A7%A4%EB%8B%88%EC%A7%80%EB%A8%BC%ED%8A%B8%20%EC%95%A4%EB%93%9C%EB%A3%A8%20%EA%B7%B8%EB%A1%9C%EB%B8%8C" target="_blank" rel="noopener">『하이 아웃풋 매니지먼트』</a></div><div class="a">앤드루 그로브 · High Output Management</div></div>
+          <div class="w">관리자의 산출물은 팀의 산출물이다. 일대일 면담과 회의를 다루는 고전.</div>
+          <div class="s">회사가 되면</div>
+        </div>
+        <div class="bk" data-s="co" data-id="fd">
+          <input type="checkbox" id="b-fd" aria-label="The Founder&#x27;s Dilemmas 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=The%20Founder%27s%20Dilemmas%20%EB%85%B8%EC%95%94%20%EC%99%80%EC%84%9C%EB%A8%BC" target="_blank" rel="noopener">The Founder&#x27;s Dilemmas</a></div><div class="a">노암 와서먼</div></div>
+          <div class="w">공동창업자 · 지분 · 역할 나누기에서 회사가 깨지는 지점들. 같이 할 사람이 생기면 읽는다.<small>한국어판 확인 못 함</small></div>
+          <div class="s">회사가 되면</div>
+        </div>
+        <div class="bk" data-s="co" data-id="rc">
+          <input type="checkbox" id="b-rc" aria-label="실리콘밸리의 팀장들 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8B%A4%EB%A6%AC%EC%BD%98%EB%B0%B8%EB%A6%AC%EC%9D%98%20%ED%8C%80%EC%9E%A5%EB%93%A4%20%ED%82%B4%20%EC%8A%A4%EC%BD%A7" target="_blank" rel="noopener">『실리콘밸리의 팀장들』</a></div><div class="a">킴 스콧 · Radical Candor</div></div>
+          <div class="w">아끼면서 직설적으로 말하기. 피드백 주는 법.</div>
+          <div class="s">회사가 되면</div>
+        </div>
+        <div class="bk" data-s="co" data-id="okr">
+          <input type="checkbox" id="b-okr" aria-label="OKR 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=OKR%20%EC%A1%B4%20%EB%8F%84%EC%96%B4" target="_blank" rel="noopener">『OKR』</a></div><div class="a">존 도어 · Measure What Matters</div></div>
+          <div class="w">목표와 핵심 결과로 팀의 방향을 맞춘다.</div>
+          <div class="s">회사가 되면</div>
+        </div>
+      </div>
+      <div class="area" data-area="money">
+        <h3>돈 · 투자 <small>2권</small></h3>
+        <p class="sub">숫자를 읽고, 투자 계약서 앞에서 당황하지 않을 만큼.</p>
+        <div class="bk" data-s="build" data-id="acct">
+          <input type="checkbox" id="b-acct" aria-label="회계 천재가 된 홍대리 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%ED%9A%8C%EA%B3%84%20%EC%B2%9C%EC%9E%AC%EA%B0%80%20%EB%90%9C%20%ED%99%8D%EB%8C%80%EB%A6%AC%20%EC%86%90%EB%B4%89%EC%84%9D" target="_blank" rel="noopener">『회계 천재가 된 홍대리』</a></div><div class="a">손봉석</div></div>
+          <div class="w">소설로 읽는 회계 기초. 손익계산서와 현금흐름을 구분하게 된다.</div>
+          <div class="s">만들기 시작하면</div>
+        </div>
+        <div class="bk" data-s="co" data-id="vd">
+          <input type="checkbox" id="b-vd" aria-label="벤처딜, 실리콘밸리 투자 바이블 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EB%B2%A4%EC%B2%98%EB%94%9C%2C%20%EC%8B%A4%EB%A6%AC%EC%BD%98%EB%B0%B8%EB%A6%AC%20%ED%88%AC%EC%9E%90%20%EB%B0%94%EC%9D%B4%EB%B8%94%20%EB%B8%8C%EB%9E%98%EB%93%9C%20%ED%8E%A0%EB%93%9C" target="_blank" rel="noopener">『벤처딜, 실리콘밸리 투자 바이블』</a></div><div class="a">브래드 펠드 · 제이슨 멘델슨 · Venture Deals</div></div>
+          <div class="w">텀시트 조항을 하나씩 풀어 준다. 투자 이야기가 오갈 때 읽는다.</div>
+          <div class="s">회사가 되면</div>
+        </div>
+      </div>
+      <div class="area" data-area="story">
+        <h3>이야기 <small>3권</small></h3>
+        <p class="sub">방법론에 지칠 때 읽는 회고와 사례.</p>
+        <div class="bk" data-s="any" data-id="toss">
+          <input type="checkbox" id="b-toss" aria-label="유난한 도전 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%9C%A0%EB%82%9C%ED%95%9C%20%EB%8F%84%EC%A0%84%20%EC%A0%95%EA%B2%BD%ED%99%94" target="_blank" rel="noopener">『유난한 도전』</a></div><div class="a">정경화</div></div>
+          <div class="w">토스 팀이 겪은 실패와 그 뒤. 한국에서 제품을 만든 과정.</div>
+          <div class="s">쉬어갈 때</div>
+        </div>
+        <div class="bk" data-s="any" data-id="kraft">
+          <input type="checkbox" id="b-kraft" aria-label="크래프톤 웨이 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4%20%EC%9B%A8%EC%9D%B4%20%EC%9D%B4%EA%B8%B0%EB%AC%B8" target="_blank" rel="noopener">『크래프톤 웨이』</a></div><div class="a">이기문</div></div>
+          <div class="w">블루홀 창업부터 배틀그라운드까지. 제작과 경영이 부딪히는 이야기.</div>
+          <div class="s">쉬어갈 때</div>
+        </div>
+        <div class="bk" data-s="any" data-id="shoe">
+          <input type="checkbox" id="b-shoe" aria-label="슈독 읽음">
+          <div><div class="t"><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%88%EB%8F%85%20%ED%95%84%20%EB%82%98%EC%9D%B4%ED%8A%B8" target="_blank" rel="noopener">『슈독』</a></div><div class="a">필 나이트 · Shoe Dog</div></div>
+          <div class="w">나이키 창업자의 회고록. 러너라서 더 잘 읽힌다.</div>
+          <div class="s">쉬어갈 때</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band rise" id="lect">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">04</div>
+      <div>
+        <h2>강의 · 글 · 방송</h2>
+        <p class="lead">책이 주식이고 이쪽은 반찬이다. 강의는 책과 내용이 겹치는 것을 표시해 두었다.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <h3>강의</h3>
+      <ul class="src">
+        <li><a class="link-u" href="https://www.startupschool.org/" target="_blank" rel="noopener">YC Startup School</a> <span>— YC가 무료로 여는 최신 커리큘럼. 지금 보고 있는 강의의 본편.</span></li>
+        <li><a class="link-u" href="https://youtu.be/Th8JoIan4dg" target="_blank" rel="noopener">How to Get and Evaluate Startup Ideas — 재러드 프리드먼</a> <span>— 아이디어 단계에서 가장 먼저 볼 한 편. 아래 「아이디어 만드는 법」의 뼈대가 이 강의다.</span></li>
+        <li><a class="link-u" href="https://www.youtube.com/results?search_query=How%20to%20Start%20a%20Startup%20CS183B" target="_blank" rel="noopener">How to Start a Startup (스탠퍼드 CS183B, 2014)</a> <span>— 샘 올트먼이 진행한 20강. 오래됐지만 강연자가 가장 화려하다.</span></li>
+        <li><a class="link-u" href="https://blakemasters.tumblr.com/peter-thiels-cs183-startup" target="_blank" rel="noopener">피터 틸 CS183 강의 노트 — 블레이크 매스터스</a> <span>— 『제로 투 원』의 원본. 책을 읽었으면 건너뛴다.</span></li>
+        <li><a class="link-u" href="https://www.udacity.com/course/how-to-build-a-startup--ep245" target="_blank" rel="noopener">How to Build a Startup — 스티브 블랭크 (Udacity)</a> <span>— 고객 개발 방법론을 만든 사람의 무료 강의. 『린 스타트업』의 앞 이야기.</span></li>
+        <li><a class="link-u" href="https://www.coursera.org/professional-certificates/google-ux-design" target="_blank" rel="noopener">Google UX Design Certificate (Coursera)</a> <span>— 디자인을 강의로 배우고 싶을 때. 유료, 길다.</span></li>
+      </ul>
+      <h3>글 · 자료</h3>
+      <ul class="src">
+        <li><a class="link-u" href="https://www.ycombinator.com/library" target="_blank" rel="noopener">YC Library</a> <span>— YC 글과 영상을 주제별로 모은 곳.</span></li>
+        <li><a class="link-u" href="https://www.ycombinator.com/rfs" target="_blank" rel="noopener">YC Requests for Startups</a> <span>— YC가 지금 보고 싶어 하는 분야 목록. 아이디어 공간을 고를 때 참고.</span></li>
+        <li><a class="link-u" href="https://www.ycombinator.com/documents" target="_blank" rel="noopener">YC SAFE 문서</a> <span>— 초기 투자 계약서 표준 양식과 설명.</span></li>
+        <li><a class="link-u" href="https://review.firstround.com/" target="_blank" rel="noopener">First Round Review</a> <span>— 창업자 · 실무자 인터뷰를 긴 글로 정리. 채용 · 영업 · 제품 글이 좋다.</span></li>
+        <li><a class="link-u" href="https://www.lennysnewsletter.com/" target="_blank" rel="noopener">Lenny&#x27;s Newsletter</a> <span>— 제품 · 성장 실무. 팟캐스트도 있다.</span></li>
+        <li><a class="link-u" href="https://www.julian.com/" target="_blank" rel="noopener">Julian Shapiro 가이드</a> <span>— 성장 마케팅과 글쓰기 안내서. 무료.</span></li>
+        <li><a class="link-u" href="https://lawsofux.com/" target="_blank" rel="noopener">Laws of UX</a> <span>— UX 법칙을 한 장씩. 디자인 책 옆에 두고 본다.</span></li>
+      </ul>
+      <h3>방송 · 한국</h3>
+      <ul class="src">
+        <li><a class="link-u" href="https://www.acquired.fm/" target="_blank" rel="noopener">Acquired</a> <span>— 회사 한 곳의 역사를 서너 시간에 걸쳐 판다. 달리면서 듣기 좋다.</span></li>
+        <li><a class="link-u" href="https://www.youtube.com/results?search_query=How%20I%20Built%20This%20Guy%20Raz" target="_blank" rel="noopener">How I Built This</a> <span>— 창업자가 직접 말하는 시작 이야기.</span></li>
+        <li><a class="link-u" href="https://www.youtube.com/results?search_query=EO%20%EC%9D%B4%EC%98%A4%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85" target="_blank" rel="noopener">EO</a> <span>— 한국 창업자 인터뷰 영상.</span></li>
+        <li><a class="link-u" href="https://www.primer.kr/" target="_blank" rel="noopener">프라이머</a> <span>— 권도균 대표의 초기 투자사. 데모데이와 글.</span></li>
+        <li><a class="link-u" href="https://www.k-startup.go.kr/" target="_blank" rel="noopener">K-Startup</a> <span>— 정부 창업 지원 사업 공고(예비창업패키지 등).</span></li>
+        <li><a class="link-u" href="https://www.startupall.kr/" target="_blank" rel="noopener">스타트업얼라이언스</a> <span>— 국내 생태계 보고서와 행사.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="band band-last rise" id="memo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx">05</div>
+      <div>
+        <h2>정리 메모</h2>
+        <p class="lead">처음 받은 추천 목록에서 무엇을 합치고, 더하고, 뺐는지.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <ul class="rule">
+        <li><b>합친 것.</b> 폴 그레이엄 에세이와 『해커와 화가』는 한 줄로, 피터 틸 CS183 강의와 『제로 투 원』은 책을 기준으로 두고 강의에는 겹친다고 적었다. 처음 목록의 책 열 권과 강의 세 개는 모두 들어 있다.</li>
+        <li><b>더한 것.</b> 디자인 네 권, 기획(캔버스 · 스프린트 · 지표), 영업과 가격, 회계, 한국 사례 두 권, 그리고 아이디어를 다루는 『일의 언어』와 YC 아이디어 강의.</li>
+        <li><b>일부러 뺀 것.</b> 『좋은 기업을 넘어 위대한 기업으로』처럼 이미 큰 회사를 다루는 경영서, 성공담 위주의 자기계발서, 투자 유치 뒤에나 필요한 책(『블리츠스케일링』 등).</li>
+        <li><b>확인하지 못한 것.</b> The Mom Test · Running Lean · Traction · Refactoring UI · The Founder's Dilemmas는 한국어판을 찾지 못했다. 나머지 한국어 제목 가운데 검색으로 다시 확인한 것은 『일의 언어』 · 『벤처딜』 · 『진화된 마케팅 그로스 해킹』 세 권이고, 그 밖은 기억에 따른 제목이라 교보 검색 링크로 걸어 두었다.</li>
+        <li><b>근거.</b> 아이디어 강의의 목록은 <a class="link-u" href="https://youtu.be/Th8JoIan4dg" target="_blank" rel="noopener">YC 영상</a>과 <a class="link-u" href="https://www.mit.edu/~edchen93/posts/how-to-get-and-evaluate-startup-ideas/" target="_blank" rel="noopener">정리 글</a>에서, 원칙은 <a class="link-u" href="https://paulgraham.com/startupideas.html" target="_blank" rel="noopener">How to Get Startup Ideas</a>와 <a class="link-u" href="https://paulgraham.com/schlep.html" target="_blank" rel="noopener">Schlep Blindness</a>에서 옮겼다. 4주 루틴과 읽는 순서는 이 페이지의 제안이다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">개인용 · 검색 비노출</div>
+</footer>
+
+<script>
+(function () {
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rise").forEach(function (el) { io.observe(el); });
+
+  var KEY = "startup_basics_v1", done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { done = {}; }
+  var rows = [].slice.call(document.querySelectorAll(".bk")), chips = [].slice.call(document.querySelectorAll(".chip"));
+  var areas = [].slice.call(document.querySelectorAll(".area")), cnt = document.getElementById("cnt"), cur = "all";
+  function render() {
+    var shown = 0, read = 0;
+    rows.forEach(function (r) {
+      var on = cur === "all" || r.dataset.s === cur; r.hidden = !on;
+      var d = !!done[r.dataset.id]; r.classList.toggle("done", d); r.querySelector("input").checked = d;
+      if (on) { shown++; if (d) read++; }
+    });
+    areas.forEach(function (a) { a.hidden = !a.querySelector(".bk:not([hidden])"); });
+    cnt.textContent = shown + "권 · 읽음 " + read;
+  }
+  rows.forEach(function (r) { r.querySelector("input").addEventListener("change", function (e) {
+    if (e.target.checked) done[r.dataset.id] = 1; else delete done[r.dataset.id];
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (err) {}
+    render();
+  }); });
+  chips.forEach(function (c) { c.addEventListener("click", function () {
+    cur = c.dataset.s; chips.forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); }); render();
+  }); });
+  render();
+})();
+</script>
+</body>
+</html>
