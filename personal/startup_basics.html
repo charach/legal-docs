@@ -46,6 +46,9 @@
   .bk .s b { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
   .bk .s b.must { color: var(--accent); }
   .bk .s b.later { color: var(--ink-2); font-weight: 400; }
+  .bk .s i.yr { display: block; font-style: normal; font-size: 12px; color: var(--ink-2); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .bk .s i.yr.n { color: var(--accent); font-weight: 600; }
+  .area p.why b { font-weight: 600; color: var(--accent); }
   .bk .who { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.5; }
   .bk .who b { font-weight: 600; color: var(--ink); margin-right: 6px; }
   .bk .who b.f { color: var(--accent); }
@@ -62,7 +65,7 @@
   @media (max-width: 860px) {
     .cols { grid-template-columns: 1fr; }
     .bk { grid-template-columns: 28px 1fr; gap: 4px 12px; }
-    .bk .w { grid-column: 2; } .bk .s { grid-column: 2; text-align: left; } .bk .s b { display: inline; margin-right: 8px; } .bar .sep { display: none; }
+    .bk .w { grid-column: 2; } .bk .s { grid-column: 2; text-align: left; } .bk .s b { display: inline; margin-right: 8px; } .bk .s i.yr { display: inline; margin-left: 8px; } .bar .sep { display: none; }
     .bar { position: static; } .bar .cnt { margin-left: 0; width: 100%; }
   }
 </style>
@@ -87,7 +90,7 @@
   <div class="wrap">
     <div class="stamp"><span class="eyebrow">스타트업 · 기본기 · 2026-12-06 정리</span></div>
     <h1>스타트업 기본기<br>책과 강의</h1>
-    <p class="lead">아이디어가 아직 없는 단계에서 시작해, 검증 · 제품 · 디자인 · 마케팅 · 경영 · 투자까지 읽을 책 56권과 강의를 겹치지 않게 한 줄씩 정리했다. 전부 읽으라는 목록이 아니다. 지금 단계의 것만 읽고, 나머지는 그 일이 닥쳤을 때 꺼낸다.</p>
+    <p class="lead">아이디어가 아직 없는 단계에서 시작해, 검증 · 제품 · 디자인 · 마케팅 · 경영 · 투자까지 읽을 책 62권과 강의를 겹치지 않게 한 줄씩 정리했다. 전부 읽으라는 목록이 아니다. 지금 단계의 것만 읽고, 나머지는 그 일이 닥쳤을 때 꺼낸다.</p>
   </div>
   <div class="wrap">
     <svg class="hero-wave" viewBox="0 0 1080 64" preserveAspectRatio="none" aria-hidden="true">
@@ -227,7 +230,7 @@
         <li><b>걸러 들을 것.</b> 만드는 데 드는 시간 · 사람 · 돈에 관한 조언. 2014년 강의의 개발 기간, 초기 채용, 자금 조달 이야기는 지금과 숫자가 다르다. 강의 목록에서 2014년 강의를 뒤로 내렸다.</li>
         <li><b>그대로인 것.</b> 문제를 찾고, 고객과 이야기하고, 한 문장으로 설명하고, 값을 매기는 일. 만들기가 쉬워질수록 무엇을 만들지와 누구에게 팔지가 더 중요해진다. 『제로 투 원』과 『린 고객 개발』이 필수로 남는 이유다.</li>
         <li><b>쓰는 법이 바뀐 것.</b> 『린 스타트업』의 「만들기 전에 확인한다」는 이제 「며칠 만에 만들어서 확인한다」와 섞어 쓴다. 팀 · 경영 책은 사람이 늘 때까지 더 미뤄도 된다.</li>
-        <li><b>새로 넣은 것.</b> 2024년 이후에 나온 책 여덟 권(책장 맨 위)과 강의 · 글 여섯 묶음(강의 맨 위).</li>
+        <li><b>새로 넣은 것.</b> 2023년 이후에 나온 책 16권을 분야마다 넣었다(책장에서 「LLM 이후」 칩). 강의 · 글은 강의 맨 위 묶음.</li>
       </ul>
     </div>
   </div>
@@ -239,390 +242,421 @@
       <div class="idx">04</div>
       <div>
         <h2>분야별 책장</h2>
-        <p class="lead">56권. 전부 한국어로 읽을 수 있는 책이다. 분야마다 위에서부터 읽는 순서로 놓았고, 필수는 그 분야에서 빼면 안 되는 책이다(모두 13권). 맨 위 묶음은 LLM 이후에 나온 책이다. 책마다 쓴 사람이 창업자인지, 실무자인지, 연구자 · 컨설턴트인지를 적었고 칩으로 걸러 볼 수 있다. 제목을 누르면 교보문고 검색이 열린다. 읽은 책은 체크해 두면 이 기기에 남는다.</p>
+        <p class="lead">62권. 전부 한국어로 읽을 수 있는 책이다. 분야마다 위에서부터 읽는 순서로 놓았고, 필수는 그 분야에서 빼면 안 되는 책이다(모두 13권). 책마다 쓴 사람과 원서가 처음 나온 해를 적었다. LLM 이후(2023년~)에 나온 책 16권은 분야마다 섞어 넣었고, 칩으로 그것만 볼 수 있다. 제목을 누르면 교보문고 검색이 열린다.</p>
       </div>
     </div>
     <div class="sec-body">
-      <div class="bar"><div class="in"><button class="chip" type="button" data-s="all" aria-pressed="true">전체</button><button class="chip" type="button" data-s="now" aria-pressed="false">지금</button><button class="chip" type="button" data-s="build" aria-pressed="false">만들기 시작하면</button><button class="chip" type="button" data-s="sell" aria-pressed="false">고객이 생기면</button><button class="chip" type="button" data-s="co" aria-pressed="false">회사가 되면</button><button class="chip" type="button" data-s="any" aria-pressed="false">쉬어갈 때</button><span class="sep" aria-hidden="true"></span><button class="chip" type="button" data-t="all" aria-pressed="true">모든 등급</button><button class="chip" type="button" data-t="must" aria-pressed="false">필수</button><button class="chip" type="button" data-t="good" aria-pressed="false">권장</button><button class="chip" type="button" data-t="later" aria-pressed="false">여유</button><span class="sep" aria-hidden="true"></span><button class="chip" type="button" data-w="all" aria-pressed="true">쓴 사람 전체</button><button class="chip" type="button" data-w="f" aria-pressed="false">창업자</button><button class="chip" type="button" data-w="fo" aria-pressed="false">창업자 + 실무자</button><span class="cnt" id="cnt"></span></div></div>
-      <div class="area" data-area="ai">
-        <h3>LLM 이후 나온 책 <small>8권</small></h3>
-        <p class="sub">원서가 2024년 이후에 나왔고 한국어판이 있는 것만 골랐다. 아래 분야들의 고전과 겹치지 않는다.</p>
-        <p class="why">아이디어 단계에는 『패턴 파괴자들』 한 권이 가장 직접적이다. 『클릭』과 『듀얼 브레인』은 얇아서 같이 읽고, 『AI 엔지니어링』은 LLM 제품을 만들기로 했을 때 편다. 뒤의 넷은 방법서가 아니다.</p>
-        <div class="bk must" data-s="now" data-t="must" data-w="i" data-id="pb">
-          <input type="checkbox" id="b-pb" aria-label="패턴 파괴자들 읽음">
-          <div><div class="t"><span class="rk">1</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%8C%A8%ED%84%B4%20%ED%8C%8C%EA%B4%B4%EC%9E%90%EB%93%A4%20%EB%A7%88%EC%9D%B4%ED%81%AC%20%EB%A9%94%EC%9D%B4%ED%94%8C%EC%8A%A4" target="_blank" rel="noopener">『패턴 파괴자들』</a></div><div class="a">마이크 메이플스 주니어 · 피터 지벨먼 · Pattern Breakers (2024)</div><div class="who"><b class="i">투자자</b>플러드게이트 창업, 트위터 · 리프트 초기 투자</div></div>
-          <div class="w">큰 회사는 그럴듯한 아이디어가 아니라, 세상이 바뀌는 변곡점에서 얻은 통찰로 시작한다는 책. 기술이 바뀌는 지금 무엇을 봐야 하는지를 다룬다. 트위터 · 리프트 초기 투자자가 썼다.<small>한국어판 2026년 4월</small></div>
-          <div class="s"><b class="must">필수</b>지금</div>
-        </div>
-        <div class="bk good" data-s="now" data-t="good" data-w="o" data-id="click">
-          <input type="checkbox" id="b-click" aria-label="클릭, 아이디어에서 비즈니스로 읽음">
-          <div><div class="t"><span class="rk">2</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%81%B4%EB%A6%AD%20%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%EC%97%90%EC%84%9C%20%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%EB%A1%9C%20%EC%A0%9C%EC%9D%B4%ED%81%AC%20%EB%83%85" target="_blank" rel="noopener">『클릭, 아이디어에서 비즈니스로』</a></div><div class="a">제이크 냅 · 존 제라츠키 · Click (2025)</div><div class="who"><b class="o">경영자 · 실무자</b>구글 벤처스 디자인 파트너</div></div>
-          <div class="w">『스프린트』 저자들의 후속. 만들기 전에 이틀 동안 고객 · 문제 · 차별점을 정하고 어디에 걸지 고른다. 빨리 만들 수 있을수록 무엇을 만들지가 중요해진다.<small>한국어판 2026년 9월</small></div>
-          <div class="s"><b class="good">권장</b>지금</div>
-        </div>
-        <div class="bk good" data-s="now" data-t="good" data-w="r" data-id="dual">
-          <input type="checkbox" id="b-dual" aria-label="듀얼 브레인 읽음">
-          <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%93%80%EC%96%BC%20%EB%B8%8C%EB%A0%88%EC%9D%B8%20%EC%9D%B4%EC%84%A0%20%EB%AA%B0%EB%A6%AD" target="_blank" rel="noopener">『듀얼 브레인』</a></div><div class="a">이선 몰릭 · Co-Intelligence (2024)</div><div class="who"><b class="r">연구자 · 컨설턴트</b>와튼스쿨 교수</div></div>
-          <div class="w">AI를 도구가 아니라 동료로 쓰는 법. 혼자 여러 역할을 해야 하는 초기에 일하는 방식부터 바꾼다.<small>『듀얼 브레인 2.0』이 2026년 12월 예약판매 중</small></div>
-          <div class="s"><b class="good">권장</b>지금</div>
-        </div>
-        <div class="bk good" data-s="build" data-t="good" data-w="o" data-id="aieng">
-          <input type="checkbox" id="b-aieng" aria-label="AI 엔지니어링 읽음">
-          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=AI%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81%20%EC%B9%A9%20%ED%9B%84%EC%98%8C" target="_blank" rel="noopener">『AI 엔지니어링』</a></div><div class="a">칩 후옌 · AI Engineering (2025)</div><div class="who"><b class="o">경영자 · 실무자</b>AI 엔지니어, AI 스타트업 공동창업</div></div>
-          <div class="w">파운데이션 모델 위에 제품을 만드는 기술 기준서. 평가 · RAG · 에이전트 · 파인튜닝 · 비용. LLM 제품을 만든다면 읽는다.</div>
-          <div class="s"><b class="good">권장</b>만들기 시작하면</div>
-        </div>
-        <div class="bk later" data-s="build" data-t="later" data-w="o" data-id="after">
-          <input type="checkbox" id="b-after" aria-label="아이디어를 사업으로 키우는 법 읽음">
-          <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%EB%A5%BC%20%EC%82%AC%EC%97%85%EC%9C%BC%EB%A1%9C%20%ED%82%A4%EC%9A%B0%EB%8A%94%20%EB%B2%95%20%EC%A4%84%EB%A6%AC%EC%95%84%20%EC%98%A4%EC%8A%A4%ED%8B%B4" target="_blank" rel="noopener">『아이디어를 사업으로 키우는 법』</a></div><div class="a">줄리아 오스틴 · After the Idea (2025)</div><div class="who"><b class="o">경영자 · 실무자</b>디지털오션 CTO를 지낸 하버드 경영대학원 교수</div></div>
-          <div class="w">아이디어 다음에 오는 일들 — 검증, 첫 채용, 시장 진입, 초기 결정. 하버드 경영대학원에서 창업을 가르치는 저자.<small>한국어판 2026년 6월</small></div>
-          <div class="s"><b class="later">여유</b>만들기 시작하면</div>
-        </div>
-        <div class="bk later" data-s="co" data-t="later" data-w="r" data-id="vm">
-          <input type="checkbox" id="b-vm" aria-label="벤처 마인드셋 읽음">
-          <div><div class="t"><span class="rk">6</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%B2%A4%EC%B2%98%20%EB%A7%88%EC%9D%B8%EB%93%9C%EC%85%8B%20%EC%9D%BC%EB%A6%AC%EC%95%BC%20%EC%8A%A4%ED%8A%B8%EB%A0%88%EB%B6%88%EB%9D%BC%EC%98%88%ED%94%84" target="_blank" rel="noopener">『벤처 마인드셋』</a></div><div class="a">일리야 스트레불라예프 · 알렉스 당 · The Venture Mindset (2024)</div><div class="who"><b class="r">연구자 · 컨설턴트</b>스탠퍼드 경영대학원 교수</div></div>
-          <div class="w">투자자가 결정을 내리는 원칙들. 투자자의 눈으로 내 아이디어를 한 번 본다.</div>
-          <div class="s"><b class="later">여유</b>회사가 되면</div>
-        </div>
-        <div class="bk later" data-s="any" data-t="later" data-w="f" data-id="super">
-          <input type="checkbox" id="b-super" aria-label="AI 혁명, 슈퍼 에이전시 읽음">
-          <div><div class="t"><span class="rk">7</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%88%ED%8D%BC%20%EC%97%90%EC%9D%B4%EC%A0%84%EC%8B%9C%20%EB%A6%AC%EB%93%9C%20%ED%98%B8%ED%94%84%EB%A8%BC" target="_blank" rel="noopener">『AI 혁명, 슈퍼 에이전시』</a></div><div class="a">리드 호프먼 · 그레그 비토 · Superagency (2025)</div><div class="who"><b class="f">창업자</b>링크드인(2002) 공동창업자</div></div>
-          <div class="w">링크드인 창업자가 쓴 AI 낙관론. 방법이 아니라 전망을 다룬다.</div>
-          <div class="s"><b class="later">여유</b>쉬어갈 때</div>
-        </div>
-        <div class="bk later" data-s="any" data-t="later" data-w="w" data-id="empire">
-          <input type="checkbox" id="b-empire" aria-label="AI 제국: 권력, 자본, 노동 읽음">
-          <div><div class="t"><span class="rk">8</span><a href="https://search.kyobobook.co.kr/search?keyword=AI%20%EC%A0%9C%EA%B5%AD%20%EC%B9%B4%EB%A0%8C%20%ED%95%98%EC%98%A4" target="_blank" rel="noopener">『AI 제국: 권력, 자본, 노동』</a></div><div class="a">카렌 하오 · Empire of AI (2025)</div><div class="who"><b class="w">기자 · 작가</b>기술 전문 기자</div></div>
-          <div class="w">오픈AI의 성장을 비판적으로 취재한 기록. 낙관론 옆에 반대편 시각을 하나 둔다.<small>한국어판 2026년 2월</small></div>
-          <div class="s"><b class="later">여유</b>쉬어갈 때</div>
-        </div>
-      </div>
+      <div class="bar"><div class="in"><button class="chip" type="button" data-s="all" aria-pressed="true">전체</button><button class="chip" type="button" data-s="now" aria-pressed="false">지금</button><button class="chip" type="button" data-s="build" aria-pressed="false">만들기 시작하면</button><button class="chip" type="button" data-s="sell" aria-pressed="false">고객이 생기면</button><button class="chip" type="button" data-s="co" aria-pressed="false">회사가 되면</button><button class="chip" type="button" data-s="any" aria-pressed="false">쉬어갈 때</button><span class="sep" aria-hidden="true"></span><button class="chip" type="button" data-t="all" aria-pressed="true">모든 등급</button><button class="chip" type="button" data-t="must" aria-pressed="false">필수</button><button class="chip" type="button" data-t="good" aria-pressed="false">권장</button><button class="chip" type="button" data-t="later" aria-pressed="false">여유</button><span class="sep" aria-hidden="true"></span><button class="chip" type="button" data-w="all" aria-pressed="true">쓴 사람 전체</button><button class="chip" type="button" data-w="f" aria-pressed="false">창업자</button><button class="chip" type="button" data-w="fo" aria-pressed="false">창업자 + 실무자</button><span class="sep" aria-hidden="true"></span><button class="chip" type="button" data-n="all" aria-pressed="true">나온 때 전체</button><button class="chip" type="button" data-n="1" aria-pressed="false">LLM 이후 (2023~)</button><span class="cnt" id="cnt"></span></div></div>
       <div class="area" data-area="idea">
-        <h3>아이디어 · 방향 <small>7권</small></h3>
+        <h3>아이디어 · 방향 <small>8권</small></h3>
         <p class="sub">무엇을 할지 고르는 눈. 아이디어가 없는 지금 읽는 책이 여기에 몰려 있다.</p>
-        <p class="why">앞의 셋은 모두 회사를 만들어 본 사람이 썼다. 에세이와 『제로 투 원』으로 기준을 세우고, 랜돌프의 책으로 아이디어를 시험해서 고르는 과정을 본다. 교수들이 쓴 틀은 문제를 적어 보기 시작할 때.</p>
-        <div class="bk must" data-s="now" data-t="must" data-w="f" data-id="pg">
+        <p class="why">앞의 셋은 모두 회사를 만들어 본 사람이 썼다. 에세이와 『제로 투 원』으로 기준을 세우고, 랜돌프의 책으로 아이디어를 시험해서 고르는 과정을 본다. <b>LLM 이후</b>에 나온 것은 『패턴 파괴자들』(2024) 한 권이고, 기술이 바뀌는 지금 무엇을 볼지를 다뤄서 필수로 두었다.</p>
+        <div class="bk must" data-s="now" data-t="must" data-w="f" data-n="0" data-id="pg">
           <input type="checkbox" id="b-pg" aria-label="해커와 화가 읽음">
           <div><div class="t"><span class="rk">1</span><a href="https://paulgraham.com/articles.html" target="_blank" rel="noopener">『해커와 화가』</a></div><div class="a">폴 그레이엄 · Hackers &amp; Painters · 에세이는 paulgraham.com</div><div class="who"><b class="f">창업자</b>비아웹(1995)을 만들어 야후에 팔았고 YC(2005)를 세웠다</div></div>
           <div class="w">YC를 만든 사람의 글. 책보다 에세이가 먼저다 — 「How to Get Startup Ideas」「Do Things That Don&#x27;t Scale」「Schlep Blindness」「Startup = Growth」 네 편부터.<small>에세이 무료</small></div>
-          <div class="s"><b class="must">필수</b>지금</div>
+          <div class="s"><b class="must">필수</b>지금<i class="yr">2004</i></div>
         </div>
-        <div class="bk must" data-s="now" data-t="must" data-w="f" data-id="zero">
+        <div class="bk must" data-s="now" data-t="must" data-w="f" data-n="0" data-id="zero">
           <input type="checkbox" id="b-zero" aria-label="제로 투 원 읽음">
           <div><div class="t"><span class="rk">2</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%A0%9C%EB%A1%9C%20%ED%88%AC%20%EC%9B%90%20%ED%94%BC%ED%84%B0%20%ED%8B%B8" target="_blank" rel="noopener">『제로 투 원』</a></div><div class="a">피터 틸 · 블레이크 매스터스 · Zero to One</div><div class="who"><b class="f">창업자</b>페이팔(1998) · 팔란티어(2003) 공동창업자</div></div>
           <div class="w">어떤 아이디어가 할 만한가. 경쟁하지 말고 작은 시장을 독점하라는 관점. 얇다.</div>
-          <div class="s"><b class="must">필수</b>지금</div>
+          <div class="s"><b class="must">필수</b>지금<i class="yr">2014</i></div>
         </div>
-        <div class="bk must" data-s="now" data-t="must" data-w="f" data-id="randolph">
+        <div class="bk must" data-s="now" data-t="must" data-w="f" data-n="0" data-id="randolph">
           <input type="checkbox" id="b-randolph" aria-label="절대 성공하지 못할 거야 읽음">
           <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%A0%88%EB%8C%80%20%EC%84%B1%EA%B3%B5%ED%95%98%EC%A7%80%20%EB%AA%BB%ED%95%A0%20%EA%B1%B0%EC%95%BC%20%EB%A7%88%ED%81%AC%20%EB%9E%9C%EB%8F%8C%ED%94%84" target="_blank" rel="noopener">『절대 성공하지 못할 거야』</a></div><div class="a">마크 랜돌프 · That Will Never Work</div><div class="who"><b class="f">창업자</b>넷플릭스(1997) 공동창업자 · 초대 CEO</div></div>
           <div class="w">넷플릭스가 되기 전, 수많은 아이디어를 싸게 시험하고 버린 과정을 창업자가 직접 썼다. 아이디어는 고르는 것이 아니라 시험해서 남기는 것이라는 책.</div>
-          <div class="s"><b class="must">필수</b>지금</div>
+          <div class="s"><b class="must">필수</b>지금<i class="yr">2019</i></div>
         </div>
-        <div class="bk good" data-s="now" data-t="good" data-w="r" data-id="jtbd">
+        <div class="bk must" data-s="now" data-t="must" data-w="i" data-n="1" data-id="pb">
+          <input type="checkbox" id="b-pb" aria-label="패턴 파괴자들 읽음">
+          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%8C%A8%ED%84%B4%20%ED%8C%8C%EA%B4%B4%EC%9E%90%EB%93%A4%20%EB%A7%88%EC%9D%B4%ED%81%AC%20%EB%A9%94%EC%9D%B4%ED%94%8C%EC%8A%A4" target="_blank" rel="noopener">『패턴 파괴자들』</a></div><div class="a">마이크 메이플스 주니어 · 피터 지벨먼 · Pattern Breakers (2024)</div><div class="who"><b class="i">투자자</b>플러드게이트 창업, 트위터 · 리프트 초기 투자</div></div>
+          <div class="w">큰 회사는 그럴듯한 아이디어가 아니라, 세상이 바뀌는 변곡점에서 얻은 통찰로 시작한다는 책. 기술이 바뀌는 지금 무엇을 봐야 하는지를 다룬다. 트위터 · 리프트 초기 투자자가 썼다.<small>한국어판 2026년 4월</small></div>
+          <div class="s"><b class="must">필수</b>지금<i class="yr n">2024 · LLM 이후</i></div>
+        </div>
+        <div class="bk good" data-s="now" data-t="good" data-w="r" data-n="0" data-id="jtbd">
           <input type="checkbox" id="b-jtbd" aria-label="일의 언어 읽음">
-          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%9D%BC%EC%9D%98%20%EC%96%B8%EC%96%B4%20%ED%81%B4%EB%A0%88%EC%9D%B4%ED%8A%BC%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%85%90%EC%8A%A8%20%EC%99%B8" target="_blank" rel="noopener">『일의 언어』</a></div><div class="a">클레이튼 크리스텐슨 외 · Competing Against Luck</div><div class="who"><b class="r">연구자 · 컨설턴트</b>하버드 경영대학원 교수</div></div>
+          <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%9D%BC%EC%9D%98%20%EC%96%B8%EC%96%B4%20%ED%81%B4%EB%A0%88%EC%9D%B4%ED%8A%BC%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%85%90%EC%8A%A8%20%EC%99%B8" target="_blank" rel="noopener">『일의 언어』</a></div><div class="a">클레이튼 크리스텐슨 외 · Competing Against Luck</div><div class="who"><b class="r">연구자 · 컨설턴트</b>하버드 경영대학원 교수</div></div>
           <div class="w">사람은 제품을 사는 게 아니라 어떤 일을 시키려고 「고용」한다. 문제를 찾는 틀로 쓴다.</div>
-          <div class="s"><b class="good">권장</b>지금</div>
+          <div class="s"><b class="good">권장</b>지금<i class="yr">2016</i></div>
         </div>
-        <div class="bk good" data-s="now" data-t="good" data-w="r" data-id="mit">
+        <div class="bk good" data-s="now" data-t="good" data-w="r" data-n="0" data-id="mit">
           <input type="checkbox" id="b-mit" aria-label="스타트업 바이블 읽음">
-          <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EB%B0%94%EC%9D%B4%EB%B8%94%20%EB%B9%8C%20%EC%98%AC%EB%A0%9B" target="_blank" rel="noopener">『스타트업 바이블』</a></div><div class="a">빌 올렛 · Disciplined Entrepreneurship · 10주년 확장증보판</div><div class="who"><b class="r">연구자 · 컨설턴트</b>MIT 창업센터장, 창업 경험이 있는 교육자</div></div>
+          <div><div class="t"><span class="rk">6</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EB%B0%94%EC%9D%B4%EB%B8%94%20%EB%B9%8C%20%EC%98%AC%EB%A0%9B" target="_blank" rel="noopener">『스타트업 바이블』</a></div><div class="a">빌 올렛 · Disciplined Entrepreneurship · 10주년 확장증보판</div><div class="who"><b class="r">연구자 · 컨설턴트</b>MIT 창업센터장, 창업 경험이 있는 교육자</div></div>
           <div class="w">고객 고르기부터 가격·영업까지 24단계. 전 분야를 한 번 훑는 지도로 쓴다.</div>
-          <div class="s"><b class="good">권장</b>지금</div>
+          <div class="s"><b class="good">권장</b>지금<i class="yr">2013</i></div>
         </div>
-        <div class="bk later" data-s="now" data-t="later" data-w="f" data-id="faw">
+        <div class="bk later" data-s="now" data-t="later" data-w="f" data-n="0" data-id="faw">
           <input type="checkbox" id="b-faw" aria-label="세상을 바꾼 32개의 통찰 읽음">
-          <div><div class="t"><span class="rk">6</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%84%B8%EC%83%81%EC%9D%84%20%EB%B0%94%EA%BE%BC%2032%EA%B0%9C%EC%9D%98%20%ED%86%B5%EC%B0%B0%20%EC%A0%9C%EC%8B%9C%EC%B9%B4%20%EB%A6%AC%EB%B9%99%EC%8A%A4%ED%84%B4" target="_blank" rel="noopener">『세상을 바꾼 32개의 통찰』</a></div><div class="a">제시카 리빙스턴 · Founders at Work</div><div class="who"><b class="f">창업자</b>YC(2005) 공동창업자가 창업자 32명을 인터뷰</div></div>
+          <div><div class="t"><span class="rk">7</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%84%B8%EC%83%81%EC%9D%84%20%EB%B0%94%EA%BE%BC%2032%EA%B0%9C%EC%9D%98%20%ED%86%B5%EC%B0%B0%20%EC%A0%9C%EC%8B%9C%EC%B9%B4%20%EB%A6%AC%EB%B9%99%EC%8A%A4%ED%84%B4" target="_blank" rel="noopener">『세상을 바꾼 32개의 통찰』</a></div><div class="a">제시카 리빙스턴 · Founders at Work</div><div class="who"><b class="f">창업자</b>YC(2005) 공동창업자가 창업자 32명을 인터뷰</div></div>
           <div class="w">YC 공동창업자가 창업자 서른두 명에게 처음 아이디어가 어디서 나왔고 초기에 무슨 일이 있었는지를 물었다. 처음 아이디어에서 방향을 바꾼 이야기가 많다.<small>2007년 책이라 재고 확인</small></div>
-          <div class="s"><b class="later">여유</b>지금</div>
+          <div class="s"><b class="later">여유</b>지금<i class="yr">2007</i></div>
         </div>
-        <div class="bk later" data-s="now" data-t="later" data-w="r" data-id="dilemma">
+        <div class="bk later" data-s="now" data-t="later" data-w="r" data-n="0" data-id="dilemma">
           <input type="checkbox" id="b-dilemma" aria-label="혁신기업의 딜레마 읽음">
-          <div><div class="t"><span class="rk">7</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%98%81%EC%8B%A0%EA%B8%B0%EC%97%85%EC%9D%98%20%EB%94%9C%EB%A0%88%EB%A7%88%20%ED%81%B4%EB%A0%88%EC%9D%B4%ED%8A%BC%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%85%90%EC%8A%A8" target="_blank" rel="noopener">『혁신기업의 딜레마』</a></div><div class="a">클레이튼 크리스텐슨 · The Innovator&#x27;s Dilemma</div><div class="who"><b class="r">연구자 · 컨설턴트</b>하버드 경영대학원 교수</div></div>
+          <div><div class="t"><span class="rk">8</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%98%81%EC%8B%A0%EA%B8%B0%EC%97%85%EC%9D%98%20%EB%94%9C%EB%A0%88%EB%A7%88%20%ED%81%B4%EB%A0%88%EC%9D%B4%ED%8A%BC%20%ED%81%AC%EB%A6%AC%EC%8A%A4%ED%85%90%EC%8A%A8" target="_blank" rel="noopener">『혁신기업의 딜레마』</a></div><div class="a">클레이튼 크리스텐슨 · The Innovator&#x27;s Dilemma</div><div class="who"><b class="r">연구자 · 컨설턴트</b>하버드 경영대학원 교수</div></div>
           <div class="w">잘하는 큰 회사가 왜 작은 시장을 놓치는가. 틈이 어디에 생기는지 보는 책.</div>
-          <div class="s"><b class="later">여유</b>지금</div>
+          <div class="s"><b class="later">여유</b>지금<i class="yr">1997</i></div>
         </div>
       </div>
       <div class="area" data-area="cust">
-        <h3>고객 · 검증 <small>6권</small></h3>
+        <h3>고객 · 검증 <small>8권</small></h3>
         <p class="sub">만들기 전에 싸게 확인하는 법. 고객과 이야기하는 기술이 전부다.</p>
-        <p class="why">인터뷰 법 → 용어와 순서 → 싸게 확인하는 도구 순이다. 이 셋은 아이디어 단계에 다 읽는다. 캔버스 두 권은 교육 · 컨설팅 회사가 낸 책이라 뒤로 내렸다.</p>
-        <div class="bk must" data-s="now" data-t="must" data-w="o" data-id="mom">
+        <p class="why">인터뷰 법 → 용어와 순서 → 싸게 확인하는 도구 순이다. 이 셋은 아이디어 단계에 다 읽는다. <b>LLM 이후</b>로는 『클릭』(2025)과 『아이디어를 사업으로 키우는 법』(2025). 캔버스 두 권은 교육 · 컨설팅 회사가 낸 책이라 뒤로 내렸다.</p>
+        <div class="bk must" data-s="now" data-t="must" data-w="o" data-n="0" data-id="mom">
           <input type="checkbox" id="b-mom" aria-label="린 고객 개발 읽음">
           <div><div class="t"><span class="rk">1</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%B0%20%EA%B3%A0%EA%B0%9D%20%EA%B0%9C%EB%B0%9C%20%EC%8B%A0%EB%94%94%20%EC%95%A8%EB%B2%84%EB%A0%88%EC%A6%88" target="_blank" rel="noopener">『린 고객 개발』</a></div><div class="a">신디 앨버레즈 · Lean Customer Development</div><div class="who"><b class="o">경영자 · 실무자</b>야머 · 마이크로소프트에서 사용자 연구</div></div>
           <div class="w">고객 인터뷰를 누구와 잡고, 무엇을 묻고, 들은 말을 어떻게 걸러 듣는지. 내 아이디어를 팔지 않고 상대가 지금 어떻게 하고 있는지를 묻는다.</div>
-          <div class="s"><b class="must">필수</b>지금</div>
+          <div class="s"><b class="must">필수</b>지금<i class="yr">2014</i></div>
         </div>
-        <div class="bk must" data-s="now" data-t="must" data-w="f" data-id="lean">
+        <div class="bk must" data-s="now" data-t="must" data-w="f" data-n="0" data-id="lean">
           <input type="checkbox" id="b-lean" aria-label="린 스타트업 읽음">
           <div><div class="t"><span class="rk">2</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%B0%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%EC%97%90%EB%A6%AD%20%EB%A6%AC%EC%8A%A4" target="_blank" rel="noopener">『린 스타트업』</a></div><div class="a">에릭 리스 · The Lean Startup</div><div class="who"><b class="f">창업자</b>IMVU(2004) 공동창업자</div></div>
           <div class="w">MVP · 피벗 · 만들고 재고 배운다. 업계 공용어가 여기서 나왔다.</div>
-          <div class="s"><b class="must">필수</b>지금</div>
+          <div class="s"><b class="must">필수</b>지금<i class="yr">2011</i></div>
         </div>
-        <div class="bk must" data-s="now" data-t="must" data-w="o" data-id="right">
+        <div class="bk must" data-s="now" data-t="must" data-w="o" data-n="0" data-id="right">
           <input type="checkbox" id="b-right" aria-label="아이디어 불패의 법칙 읽음">
           <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%20%EB%B6%88%ED%8C%A8%EC%9D%98%20%EB%B2%95%EC%B9%99%20%EC%95%8C%EB%B2%A0%EB%A5%B4%ED%86%A0%20%EC%82%AC%EB%B3%B4%EC%9D%B4%EC%95%84" target="_blank" rel="noopener">『아이디어 불패의 법칙』</a></div><div class="a">알베르토 사보이아 · The Right It</div><div class="who"><b class="o">경영자 · 실무자</b>구글 초기 엔지니어링 디렉터</div></div>
           <div class="w">만들기 전에 가짜 문 · 수작업 흉내로 수요를 숫자로 확인한다(프리토타입).</div>
-          <div class="s"><b class="must">필수</b>지금</div>
+          <div class="s"><b class="must">필수</b>지금<i class="yr">2019</i></div>
         </div>
-        <div class="bk good" data-s="build" data-t="good" data-w="o" data-id="sprint">
+        <div class="bk good" data-s="now" data-t="good" data-w="o" data-n="1" data-id="click">
+          <input type="checkbox" id="b-click" aria-label="클릭, 아이디어에서 비즈니스로 읽음">
+          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%81%B4%EB%A6%AD%20%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%EC%97%90%EC%84%9C%20%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%EB%A1%9C%20%EC%A0%9C%EC%9D%B4%ED%81%AC%20%EB%83%85" target="_blank" rel="noopener">『클릭, 아이디어에서 비즈니스로』</a></div><div class="a">제이크 냅 · 존 제라츠키 · Click (2025)</div><div class="who"><b class="o">경영자 · 실무자</b>구글 벤처스 디자인 파트너</div></div>
+          <div class="w">『스프린트』 저자들의 후속. 만들기 전에 이틀 동안 고객 · 문제 · 차별점을 정하고 어디에 걸지 고른다. 빨리 만들 수 있을수록 무엇을 만들지가 중요해진다.<small>한국어판 2026년 9월</small></div>
+          <div class="s"><b class="good">권장</b>지금<i class="yr n">2025 · LLM 이후</i></div>
+        </div>
+        <div class="bk good" data-s="build" data-t="good" data-w="o" data-n="0" data-id="sprint">
           <input type="checkbox" id="b-sprint" aria-label="스프린트 읽음">
-          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8%20%EC%A0%9C%EC%9D%B4%ED%81%AC%20%EB%83%85%20%EC%99%B8" target="_blank" rel="noopener">『스프린트』</a></div><div class="a">제이크 냅 외 · Sprint</div><div class="who"><b class="o">경영자 · 실무자</b>구글 벤처스 디자인 파트너</div></div>
+          <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8%20%EC%A0%9C%EC%9D%B4%ED%81%AC%20%EB%83%85%20%EC%99%B8" target="_blank" rel="noopener">『스프린트』</a></div><div class="a">제이크 냅 외 · Sprint</div><div class="who"><b class="o">경영자 · 실무자</b>구글 벤처스 디자인 파트너</div></div>
           <div class="w">닷새 동안 문제 정의 · 스케치 · 프로토타입 · 사용자 테스트까지. 구글 벤처스 방식.</div>
-          <div class="s"><b class="good">권장</b>만들기 시작하면</div>
+          <div class="s"><b class="good">권장</b>만들기 시작하면<i class="yr">2016</i></div>
         </div>
-        <div class="bk later" data-s="build" data-t="later" data-w="r" data-id="running">
+        <div class="bk later" data-s="build" data-t="later" data-w="o" data-n="1" data-id="after">
+          <input type="checkbox" id="b-after" aria-label="아이디어를 사업으로 키우는 법 읽음">
+          <div><div class="t"><span class="rk">6</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%EB%A5%BC%20%EC%82%AC%EC%97%85%EC%9C%BC%EB%A1%9C%20%ED%82%A4%EC%9A%B0%EB%8A%94%20%EB%B2%95%20%EC%A4%84%EB%A6%AC%EC%95%84%20%EC%98%A4%EC%8A%A4%ED%8B%B4" target="_blank" rel="noopener">『아이디어를 사업으로 키우는 법』</a></div><div class="a">줄리아 오스틴 · After the Idea (2025)</div><div class="who"><b class="o">경영자 · 실무자</b>디지털오션 CTO를 지낸 하버드 경영대학원 교수</div></div>
+          <div class="w">아이디어 다음에 오는 일들 — 검증, 첫 채용, 시장 진입, 초기 결정. 하버드 경영대학원에서 창업을 가르치는 저자.<small>한국어판 2026년 6월</small></div>
+          <div class="s"><b class="later">여유</b>만들기 시작하면<i class="yr n">2025 · LLM 이후</i></div>
+        </div>
+        <div class="bk later" data-s="build" data-t="later" data-w="r" data-n="0" data-id="running">
           <input type="checkbox" id="b-running" aria-label="린 스타트업(10주년 기념판) 읽음">
-          <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%B0%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%2810%EC%A3%BC%EB%85%84%20%EA%B8%B0%EB%85%90%ED%8C%90%29%20%EC%95%A0%EC%8B%9C%20%EB%AA%A8%EB%A6%AC%EC%95%84" target="_blank" rel="noopener">『린 스타트업(10주년 기념판)』</a></div><div class="a">애시 모리아 · Running Lean</div><div class="who"><b class="r">연구자 · 컨설턴트</b>교육 · 도구 회사 운영</div></div>
+          <div><div class="t"><span class="rk">7</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%B0%20%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%2810%EC%A3%BC%EB%85%84%20%EA%B8%B0%EB%85%90%ED%8C%90%29%20%EC%95%A0%EC%8B%9C%20%EB%AA%A8%EB%A6%AC%EC%95%84" target="_blank" rel="noopener">『린 스타트업(10주년 기념판)』</a></div><div class="a">애시 모리아 · Running Lean</div><div class="who"><b class="r">연구자 · 컨설턴트</b>교육 · 도구 회사 운영</div></div>
           <div class="w">린 캔버스 한 장에 사업을 적고, 위험한 가정부터 순서대로 깬다.<small>에릭 리스의 책과 제목이 같다. 저자로 구분한다</small></div>
-          <div class="s"><b class="later">여유</b>만들기 시작하면</div>
+          <div class="s"><b class="later">여유</b>만들기 시작하면<i class="yr">2012</i></div>
         </div>
-        <div class="bk later" data-s="build" data-t="later" data-w="r" data-id="bmg">
+        <div class="bk later" data-s="build" data-t="later" data-w="r" data-n="0" data-id="bmg">
           <input type="checkbox" id="b-bmg" aria-label="비즈니스 모델의 탄생 읽음">
-          <div><div class="t"><span class="rk">6</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%20%EB%AA%A8%EB%8D%B8%EC%9D%98%20%ED%83%84%EC%83%9D%20%EC%95%8C%EB%A0%89%EC%82%B0%EB%8D%94%20%EC%98%A4%EC%8A%A4%ED%84%B0%EC%99%88%EB%8D%94" target="_blank" rel="noopener">『비즈니스 모델의 탄생』</a></div><div class="a">알렉산더 오스터왈더 · 예스 피뉴르 · Business Model Generation</div><div class="who"><b class="r">연구자 · 컨설턴트</b>컨설팅 · 교육 회사 운영</div></div>
+          <div><div class="t"><span class="rk">8</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%20%EB%AA%A8%EB%8D%B8%EC%9D%98%20%ED%83%84%EC%83%9D%20%EC%95%8C%EB%A0%89%EC%82%B0%EB%8D%94%20%EC%98%A4%EC%8A%A4%ED%84%B0%EC%99%88%EB%8D%94" target="_blank" rel="noopener">『비즈니스 모델의 탄생』</a></div><div class="a">알렉산더 오스터왈더 · 예스 피뉴르 · Business Model Generation</div><div class="who"><b class="r">연구자 · 컨설턴트</b>컨설팅 · 교육 회사 운영</div></div>
           <div class="w">아홉 칸 캔버스. 누구에게 무엇을 어떻게 팔아 돈을 버는지 한 장에 그린다.</div>
-          <div class="s"><b class="later">여유</b>만들기 시작하면</div>
+          <div class="s"><b class="later">여유</b>만들기 시작하면<i class="yr">2010</i></div>
         </div>
       </div>
       <div class="area" data-area="prod">
-        <h3>제품 · 기획 <small>5권</small></h3>
+        <h3>제품 · 기획 <small>6권</small></h3>
         <p class="sub">무엇을 먼저 만들고 무엇을 안 만들지.</p>
-        <p class="why">『인스파이어드』가 뼈대고, 『빌드』는 실제로 제품과 회사를 만든 사람의 판단을 보탠다. 국내 실무는 『프로덕트 오너』, 숫자는 『린 분석』.</p>
-        <div class="bk must" data-s="build" data-t="must" data-w="o" data-id="insp">
+        <p class="why">『인스파이어드』가 뼈대고, 『빌드』는 실제로 제품과 회사를 만든 사람의 판단을 보탠다. <b>LLM 이후</b>로는 『AI 엔지니어링』(2025) — LLM 제품을 만든다면 편다. 제품 관리 쪽에서 2023년 이후에 나온 책 가운데 넣을 만한 것은 찾지 못했다.</p>
+        <div class="bk must" data-s="build" data-t="must" data-w="o" data-n="0" data-id="insp">
           <input type="checkbox" id="b-insp" aria-label="인스파이어드 읽음">
           <div><div class="t"><span class="rk">1</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%9D%B8%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%96%B4%EB%93%9C%20%EB%A7%88%ED%8B%B0%20%EC%BC%80%EC%9D%B4%EA%B1%B4" target="_blank" rel="noopener">『인스파이어드』</a></div><div class="a">마티 케이건 · INSPIRED</div><div class="who"><b class="o">경영자 · 실무자</b>이베이 · 넷스케이프 제품 책임자, 지금은 컨설팅</div></div>
           <div class="w">제품 관리의 교과서. 기능 목록이 아니라 문제를 푸는 팀이 일하는 방식.</div>
-          <div class="s"><b class="must">필수</b>만들기 시작하면</div>
+          <div class="s"><b class="must">필수</b>만들기 시작하면<i class="yr">2008</i></div>
         </div>
-        <div class="bk good" data-s="build" data-t="good" data-w="f" data-id="build">
+        <div class="bk good" data-s="build" data-t="good" data-w="f" data-n="0" data-id="build">
           <input type="checkbox" id="b-build" aria-label="빌드(BUILD) 창조의 과정 읽음">
           <div><div class="t"><span class="rk">2</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%B9%8C%EB%93%9C%20%ED%86%A0%EB%8B%88%20%ED%8D%BC%EB%8D%B8" target="_blank" rel="noopener">『빌드(BUILD) 창조의 과정』</a></div><div class="a">토니 퍼델 · Build</div><div class="who"><b class="f">창업자</b>네스트(2010) 창업자, 아이팟 · 아이폰 개발 책임자</div></div>
           <div class="w">아이팟 · 아이폰을 만들고 네스트를 창업한 사람이 쓴 제품과 회사 만들기. 무엇을 만들지 정하는 법부터 조직까지.</div>
-          <div class="s"><b class="good">권장</b>만들기 시작하면</div>
+          <div class="s"><b class="good">권장</b>만들기 시작하면<i class="yr">2022</i></div>
         </div>
-        <div class="bk good" data-s="build" data-t="good" data-w="o" data-id="shape">
+        <div class="bk good" data-s="build" data-t="good" data-w="o" data-n="1" data-id="aieng">
+          <input type="checkbox" id="b-aieng" aria-label="AI 엔지니어링 읽음">
+          <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=AI%20%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81%20%EC%B9%A9%20%ED%9B%84%EC%98%8C" target="_blank" rel="noopener">『AI 엔지니어링』</a></div><div class="a">칩 후옌 · AI Engineering (2025)</div><div class="who"><b class="o">경영자 · 실무자</b>AI 엔지니어, AI 스타트업 공동창업</div></div>
+          <div class="w">파운데이션 모델 위에 제품을 만드는 기술 기준서. 평가 · RAG · 에이전트 · 파인튜닝 · 비용. LLM 제품을 만든다면 읽는다.</div>
+          <div class="s"><b class="good">권장</b>만들기 시작하면<i class="yr n">2025 · LLM 이후</i></div>
+        </div>
+        <div class="bk good" data-s="build" data-t="good" data-w="o" data-n="0" data-id="shape">
           <input type="checkbox" id="b-shape" aria-label="조직을 성공으로 이끄는 프로덕트 오너 읽음">
-          <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%A1%B0%EC%A7%81%EC%9D%84%20%EC%84%B1%EA%B3%B5%EC%9C%BC%EB%A1%9C%20%EC%9D%B4%EB%81%84%EB%8A%94%20%ED%94%84%EB%A1%9C%EB%8D%95%ED%8A%B8%20%EC%98%A4%EB%84%88%20%EA%B9%80%EC%84%B1%ED%95%9C" target="_blank" rel="noopener">『조직을 성공으로 이끄는 프로덕트 오너』</a></div><div class="a">김성한</div><div class="who"><b class="o">경영자 · 실무자</b>쿠팡 프로덕트 오너</div></div>
+          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%A1%B0%EC%A7%81%EC%9D%84%20%EC%84%B1%EA%B3%B5%EC%9C%BC%EB%A1%9C%20%EC%9D%B4%EB%81%84%EB%8A%94%20%ED%94%84%EB%A1%9C%EB%8D%95%ED%8A%B8%20%EC%98%A4%EB%84%88%20%EA%B9%80%EC%84%B1%ED%95%9C" target="_blank" rel="noopener">『조직을 성공으로 이끄는 프로덕트 오너』</a></div><div class="a">김성한</div><div class="who"><b class="o">경영자 · 실무자</b>쿠팡 프로덕트 오너</div></div>
           <div class="w">쿠팡 프로덕트 오너가 쓴 국내 실무서. 우선순위를 정하고, 지표를 보고, 개발팀과 일하는 법.</div>
-          <div class="s"><b class="good">권장</b>만들기 시작하면</div>
+          <div class="s"><b class="good">권장</b>만들기 시작하면<i class="yr">2020</i></div>
         </div>
-        <div class="bk good" data-s="sell" data-t="good" data-w="o" data-id="la">
+        <div class="bk good" data-s="sell" data-t="good" data-w="o" data-n="0" data-id="la">
           <input type="checkbox" id="b-la" aria-label="린 분석 읽음">
-          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%B0%20%EB%B6%84%EC%84%9D%20%EC%95%A8%EB%A6%AC%EC%8A%A4%ED%85%8C%EC%96%B4%20%ED%81%AC%EB%A1%A4" target="_blank" rel="noopener">『린 분석』</a></div><div class="a">앨리스테어 크롤 · 벤저민 요스코비츠 · Lean Analytics</div><div class="who"><b class="o">경영자 · 실무자</b>창업 뒤 액셀러레이터를 운영한 두 사람</div></div>
+          <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%B0%20%EB%B6%84%EC%84%9D%20%EC%95%A8%EB%A6%AC%EC%8A%A4%ED%85%8C%EC%96%B4%20%ED%81%AC%EB%A1%A4" target="_blank" rel="noopener">『린 분석』</a></div><div class="a">앨리스테어 크롤 · 벤저민 요스코비츠 · Lean Analytics</div><div class="who"><b class="o">경영자 · 실무자</b>창업 뒤 액셀러레이터를 운영한 두 사람</div></div>
           <div class="w">단계마다 지금 볼 숫자 하나(OMTM)를 고르는 법.</div>
-          <div class="s"><b class="good">권장</b>고객이 생기면</div>
+          <div class="s"><b class="good">권장</b>고객이 생기면<i class="yr">2013</i></div>
         </div>
-        <div class="bk later" data-s="build" data-t="later" data-w="r" data-id="hook">
+        <div class="bk later" data-s="build" data-t="later" data-w="r" data-n="0" data-id="hook">
           <input type="checkbox" id="b-hook" aria-label="훅 읽음">
-          <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%9B%85%20%EB%8B%88%EB%A5%B4%20%EC%9D%B4%EC%96%84" target="_blank" rel="noopener">『훅』</a></div><div class="a">니르 이얄 · Hooked</div><div class="who"><b class="r">연구자 · 컨설턴트</b>창업 경험이 있는 저술가 · 강연자</div></div>
+          <div><div class="t"><span class="rk">6</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%9B%85%20%EB%8B%88%EB%A5%B4%20%EC%9D%B4%EC%96%84" target="_blank" rel="noopener">『훅』</a></div><div class="a">니르 이얄 · Hooked</div><div class="who"><b class="r">연구자 · 컨설턴트</b>창업 경험이 있는 저술가 · 강연자</div></div>
           <div class="w">계기 · 행동 · 보상 · 투자. 다시 찾게 되는 제품의 고리.</div>
-          <div class="s"><b class="later">여유</b>만들기 시작하면</div>
+          <div class="s"><b class="later">여유</b>만들기 시작하면<i class="yr">2014</i></div>
         </div>
       </div>
       <div class="area" data-area="design">
-        <h3>디자인 · UX <small>4권</small></h3>
+        <h3>디자인 · UX <small>5권</small></h3>
         <p class="sub">개발자가 화면을 덜 어색하게, 쓰기 쉽게 만드는 데 필요한 만큼.</p>
-        <p class="why">얇고 바로 써먹는 순서다. 크룩 책으로 사용성 감을 잡고, 네 원칙으로 화면을 정돈하고, 『UX 원칙』은 사전처럼 찾아본다. 노먼은 이론이라 맨 뒤.</p>
-        <div class="bk must" data-s="build" data-t="must" data-w="r" data-id="krug">
+        <p class="why">얇고 바로 써먹는 순서다. 크룩 책으로 사용성 감을 잡고, 네 원칙으로 화면을 정돈한다. <b>LLM 이후</b>로는 『일의 감각』(2024) 하나를 넣었다. AI 시대 UX를 다룬 국내 신간도 있지만 내용을 확인하지 못해 넣지 않았다.</p>
+        <div class="bk must" data-s="build" data-t="must" data-w="r" data-n="0" data-id="krug">
           <input type="checkbox" id="b-krug" aria-label="(사용자를) 생각하게 하지 마! 읽음">
           <div><div class="t"><span class="rk">1</span><a href="https://search.kyobobook.co.kr/search?keyword=%28%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A5%BC%29%20%EC%83%9D%EA%B0%81%ED%95%98%EA%B2%8C%20%ED%95%98%EC%A7%80%20%EB%A7%88%21%20%EC%8A%A4%ED%8B%B0%EB%B8%8C%20%ED%81%AC%EB%A3%A9" target="_blank" rel="noopener">『(사용자를) 생각하게 하지 마!』</a></div><div class="a">스티브 크룩 · Don&#x27;t Make Me Think</div><div class="who"><b class="r">연구자 · 컨설턴트</b>사용성 컨설턴트</div></div>
           <div class="w">웹 · 앱 사용성의 얇은 고전. 혼자 하는 사용성 테스트 방법이 들어 있다.</div>
-          <div class="s"><b class="must">필수</b>만들기 시작하면</div>
+          <div class="s"><b class="must">필수</b>만들기 시작하면<i class="yr">2000</i></div>
         </div>
-        <div class="bk good" data-s="build" data-t="good" data-w="w" data-id="nondes">
+        <div class="bk good" data-s="build" data-t="good" data-w="w" data-n="0" data-id="nondes">
           <input type="checkbox" id="b-nondes" aria-label="디자이너가 아닌 사람들을 위한 디자인북 읽음">
           <div><div class="t"><span class="rk">2</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%94%94%EC%9E%90%EC%9D%B4%EB%84%88%EA%B0%80%20%EC%95%84%EB%8B%8C%20%EC%82%AC%EB%9E%8C%EB%93%A4%EC%9D%84%20%EC%9C%84%ED%95%9C%20%EB%94%94%EC%9E%90%EC%9D%B8%EB%B6%81%20%EB%A1%9C%EB%B9%88%20%EC%9C%8C%EB%A6%AC%EC%97%84%EC%8A%A4" target="_blank" rel="noopener">『디자이너가 아닌 사람들을 위한 디자인북』</a></div><div class="a">로빈 윌리엄스 · The Non-Designer&#x27;s Design Book</div><div class="who"><b class="w">기자 · 작가</b>디자이너 · 저술가</div></div>
           <div class="w">근접 · 정렬 · 반복 · 대비 네 원칙. 문서와 화면이 바로 정돈된다.</div>
-          <div class="s"><b class="good">권장</b>만들기 시작하면</div>
+          <div class="s"><b class="good">권장</b>만들기 시작하면<i class="yr">1994</i></div>
         </div>
-        <div class="bk good" data-s="build" data-t="good" data-w="o" data-id="rui">
+        <div class="bk good" data-s="build" data-t="good" data-w="f" data-n="1" data-id="sense">
+          <input type="checkbox" id="b-sense" aria-label="일의 감각 읽음">
+          <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%9D%BC%EC%9D%98%20%EA%B0%90%EA%B0%81%20%EC%A1%B0%EC%88%98%EC%9A%A9" target="_blank" rel="noopener">『일의 감각』</a></div><div class="a">조수용</div><div class="who"><b class="f">창업자</b>네이버 디자인 총괄을 거쳐 JOH 창업, 카카오 공동대표</div></div>
+          <div class="w">디자인과 브랜드에서 「감각」이 무엇이고 어떻게 기르는지. 직접 브랜드를 만들고 회사를 운영한 사람이 썼다.</div>
+          <div class="s"><b class="good">권장</b>만들기 시작하면<i class="yr n">2024 · LLM 이후</i></div>
+        </div>
+        <div class="bk good" data-s="build" data-t="good" data-w="o" data-n="0" data-id="rui">
           <input type="checkbox" id="b-rui" aria-label="UX 원칙 읽음">
-          <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=UX%20%EC%9B%90%EC%B9%99%20%EC%9C%8C%20%EA%B7%B8%EB%9E%9C%ED%8A%B8" target="_blank" rel="noopener">『UX 원칙』</a></div><div class="a">윌 그랜트 · 101 UX Principles</div><div class="who"><b class="o">경영자 · 실무자</b>제품 디자이너</div></div>
+          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=UX%20%EC%9B%90%EC%B9%99%20%EC%9C%8C%20%EA%B7%B8%EB%9E%9C%ED%8A%B8" target="_blank" rel="noopener">『UX 원칙』</a></div><div class="a">윌 그랜트 · 101 UX Principles</div><div class="who"><b class="o">경영자 · 실무자</b>제품 디자이너</div></div>
           <div class="w">글자 · 버튼 · 폼 · 내비게이션을 101가지 규칙으로. 화면을 만들다 막힐 때 해당 항목만 찾아 읽는다.</div>
-          <div class="s"><b class="good">권장</b>만들기 시작하면</div>
+          <div class="s"><b class="good">권장</b>만들기 시작하면<i class="yr">2018</i></div>
         </div>
-        <div class="bk later" data-s="build" data-t="later" data-w="r" data-id="norman">
+        <div class="bk later" data-s="build" data-t="later" data-w="r" data-n="0" data-id="norman">
           <input type="checkbox" id="b-norman" aria-label="도널드 노먼의 디자인과 인간 심리 읽음">
-          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%8F%84%EB%84%90%EB%93%9C%20%EB%85%B8%EB%A8%BC%EC%9D%98%20%EB%94%94%EC%9E%90%EC%9D%B8%EA%B3%BC%20%EC%9D%B8%EA%B0%84%20%EC%8B%AC%EB%A6%AC%20%EB%8F%84%EB%84%90%EB%93%9C%20%EB%85%B8%EB%A8%BC" target="_blank" rel="noopener">『도널드 노먼의 디자인과 인간 심리』</a></div><div class="a">도널드 노먼 · The Design of Everyday Things</div><div class="who"><b class="r">연구자 · 컨설턴트</b>애플 부사장을 지낸 인지과학자</div></div>
+          <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%8F%84%EB%84%90%EB%93%9C%20%EB%85%B8%EB%A8%BC%EC%9D%98%20%EB%94%94%EC%9E%90%EC%9D%B8%EA%B3%BC%20%EC%9D%B8%EA%B0%84%20%EC%8B%AC%EB%A6%AC%20%EB%8F%84%EB%84%90%EB%93%9C%20%EB%85%B8%EB%A8%BC" target="_blank" rel="noopener">『도널드 노먼의 디자인과 인간 심리』</a></div><div class="a">도널드 노먼 · The Design of Everyday Things</div><div class="who"><b class="r">연구자 · 컨설턴트</b>애플 부사장을 지낸 인지과학자</div></div>
           <div class="w">문 손잡이로 배우는 사용성. 사람이 헷갈리면 설계가 틀린 것이다.</div>
-          <div class="s"><b class="later">여유</b>만들기 시작하면</div>
+          <div class="s"><b class="later">여유</b>만들기 시작하면<i class="yr">1988</i></div>
         </div>
       </div>
       <div class="area" data-area="grow">
-        <h3>마케팅 · 성장 · 영업 <small>7권</small></h3>
+        <h3>마케팅 · 성장 · 영업 <small>9권</small></h3>
         <p class="sub">만든 것을 알리고 파는 일. 고객이 몇 명이라도 생긴 뒤에 읽어야 와닿는다.</p>
-        <p class="why">이 분야는 창업자가 직접 쓴 좋은 책이 드물다. 그래서 큰 서비스의 성장을 맡았던 실무자 책(『콜드 스타트』 · 션 엘리스 · 양승화)을 앞에 두었다. 『캐즘 마케팅』과 『포지셔닝』은 컨설턴트가 썼지만 업계가 수십 년째 쓰는 틀이라 남겼다.</p>
-        <div class="bk must" data-s="sell" data-t="must" data-w="r" data-id="chasm">
+        <p class="why">창업자가 직접 쓴 좋은 책이 드문 분야라, 큰 서비스의 성장을 맡았던 실무자 책을 앞에 두었다. <b>LLM 이후</b>로는 국내 마케터가 쓴 『모던 그로스 마케팅』(2024)과 세스 고딘의 2024년 책. 『캐즘 마케팅』과 『포지셔닝』은 컨설턴트가 썼지만 업계가 수십 년째 쓰는 틀이라 남겼다.</p>
+        <div class="bk must" data-s="sell" data-t="must" data-w="r" data-n="0" data-id="chasm">
           <input type="checkbox" id="b-chasm" aria-label="제프리 무어의 캐즘 마케팅 읽음">
           <div><div class="t"><span class="rk">1</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%A0%9C%ED%94%84%EB%A6%AC%20%EB%AC%B4%EC%96%B4%EC%9D%98%20%EC%BA%90%EC%A6%98%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EC%A0%9C%ED%94%84%EB%A6%AC%20%EB%AC%B4%EC%96%B4" target="_blank" rel="noopener">『제프리 무어의 캐즘 마케팅』</a></div><div class="a">제프리 무어 · Crossing the Chasm</div><div class="who"><b class="r">연구자 · 컨설턴트</b>기술 마케팅 컨설턴트</div></div>
           <div class="w">초기 사용자에서 대중 시장으로 넘어가는 틈. 기술 제품이면 꼭 만난다.</div>
-          <div class="s"><b class="must">필수</b>고객이 생기면</div>
+          <div class="s"><b class="must">필수</b>고객이 생기면<i class="yr">1991</i></div>
         </div>
-        <div class="bk good" data-s="sell" data-t="good" data-w="o" data-id="cold">
+        <div class="bk good" data-s="sell" data-t="good" data-w="o" data-n="0" data-id="cold">
           <input type="checkbox" id="b-cold" aria-label="콜드 스타트 읽음">
           <div><div class="t"><span class="rk">2</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%BD%9C%EB%93%9C%20%EC%8A%A4%ED%83%80%ED%8A%B8%20%EC%95%A4%EB%93%9C%EB%A3%A8%20%EC%B2%B8" target="_blank" rel="noopener">『콜드 스타트』</a></div><div class="a">앤드루 첸 · The Cold Start Problem</div><div class="who"><b class="o">경영자 · 실무자</b>우버 성장팀, 지금은 a16z 투자자</div></div>
           <div class="w">아무도 없는 서비스에 첫 사용자를 모으는 문제. 우버 성장팀에서 일한 사람이 우버 · 슬랙 · 틴더 사례로 썼다.</div>
-          <div class="s"><b class="good">권장</b>고객이 생기면</div>
+          <div class="s"><b class="good">권장</b>고객이 생기면<i class="yr">2021</i></div>
         </div>
-        <div class="bk good" data-s="sell" data-t="good" data-w="o" data-id="hg">
+        <div class="bk good" data-s="sell" data-t="good" data-w="o" data-n="0" data-id="hg">
           <input type="checkbox" id="b-hg" aria-label="진화된 마케팅 그로스 해킹 읽음">
           <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%A7%84%ED%99%94%EB%90%9C%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EA%B7%B8%EB%A1%9C%EC%8A%A4%20%ED%95%B4%ED%82%B9%20%EC%85%98%20%EC%97%98%EB%A6%AC%EC%8A%A4" target="_blank" rel="noopener">『진화된 마케팅 그로스 해킹』</a></div><div class="a">션 엘리스 · 모건 브라운 · Hacking Growth</div><div class="who"><b class="o">경영자 · 실무자</b>드롭박스 · 로그미인 초기 마케팅 책임자</div></div>
           <div class="w">실험을 매주 돌려 성장시키는 팀의 운영법. 「그로스 해커」라는 말을 만든 사람의 책.</div>
-          <div class="s"><b class="good">권장</b>고객이 생기면</div>
+          <div class="s"><b class="good">권장</b>고객이 생기면<i class="yr">2017</i></div>
         </div>
-        <div class="bk good" data-s="sell" data-t="good" data-w="o" data-id="ghk">
+        <div class="bk good" data-s="sell" data-t="good" data-w="o" data-n="0" data-id="ghk">
           <input type="checkbox" id="b-ghk" aria-label="그로스 해킹 읽음">
           <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=%EA%B7%B8%EB%A1%9C%EC%8A%A4%20%ED%95%B4%ED%82%B9%20%EC%96%91%EC%8A%B9%ED%99%94" target="_blank" rel="noopener">『그로스 해킹』</a></div><div class="a">양승화</div><div class="who"><b class="o">경영자 · 실무자</b>국내 스타트업 그로스 실무자</div></div>
           <div class="w">국내 서비스 기준으로 쓴 지표와 실험. 유입 · 활성 · 유지 · 수익 · 추천을 어떻게 재고 고치는지.</div>
-          <div class="s"><b class="good">권장</b>고객이 생기면</div>
+          <div class="s"><b class="good">권장</b>고객이 생기면<i class="yr">2021</i></div>
         </div>
-        <div class="bk good" data-s="sell" data-t="good" data-w="r" data-id="pos">
+        <div class="bk good" data-s="sell" data-t="good" data-w="o" data-n="1" data-id="mgm">
+          <input type="checkbox" id="b-mgm" aria-label="모던 그로스 마케팅 읽음">
+          <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%AA%A8%EB%8D%98%20%EA%B7%B8%EB%A1%9C%EC%8A%A4%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EC%9C%84%ED%82%A4%EB%B6%81%EC%8A%A4" target="_blank" rel="noopener">『모던 그로스 마케팅』</a></div><div class="a">최지연 · 조은태</div><div class="who"><b class="o">경영자 · 실무자</b>야놀자 · 카카오스타일 · 쿠팡 등에서 일한 마케터</div></div>
+          <div class="w">국내 앱 서비스 기준의 CRM과 퍼포먼스 마케팅 실무. 고객을 데려오고 붙잡는 일을 지금 쓰는 도구로 설명한다.</div>
+          <div class="s"><b class="good">권장</b>고객이 생기면<i class="yr n">2024 · LLM 이후</i></div>
+        </div>
+        <div class="bk good" data-s="sell" data-t="good" data-w="r" data-n="0" data-id="pos">
           <input type="checkbox" id="b-pos" aria-label="포지셔닝 읽음">
-          <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%8F%AC%EC%A7%80%EC%85%94%EB%8B%9D%20%EC%95%8C%20%EB%A6%AC%EC%8A%A4" target="_blank" rel="noopener">『포지셔닝』</a></div><div class="a">알 리스 · 잭 트라우트 · Positioning</div><div class="who"><b class="r">연구자 · 컨설턴트</b>광고인 출신 컨설턴트</div></div>
+          <div><div class="t"><span class="rk">6</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%8F%AC%EC%A7%80%EC%85%94%EB%8B%9D%20%EC%95%8C%20%EB%A6%AC%EC%8A%A4" target="_blank" rel="noopener">『포지셔닝』</a></div><div class="a">알 리스 · 잭 트라우트 · Positioning</div><div class="who"><b class="r">연구자 · 컨설턴트</b>광고인 출신 컨설턴트</div></div>
           <div class="w">고객 머릿속 어느 자리를 차지할 것인가. 짧고 오래된 고전.</div>
-          <div class="s"><b class="good">권장</b>고객이 생기면</div>
+          <div class="s"><b class="good">권장</b>고객이 생기면<i class="yr">1981</i></div>
         </div>
-        <div class="bk good" data-s="sell" data-t="good" data-w="r" data-id="fsales">
+        <div class="bk good" data-s="sell" data-t="good" data-w="r" data-n="0" data-id="fsales">
           <input type="checkbox" id="b-fsales" aria-label="당신의 세일즈에 SPIN을 걸어라 1 읽음">
-          <div><div class="t"><span class="rk">6</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%8B%B9%EC%8B%A0%EC%9D%98%20%EC%84%B8%EC%9D%BC%EC%A6%88%EC%97%90%20SPIN%EC%9D%84%20%EA%B1%B8%EC%96%B4%EB%9D%BC%201%20%EB%8B%90%20%EB%9D%BC%EC%BB%B4" target="_blank" rel="noopener">『당신의 세일즈에 SPIN을 걸어라 1』</a></div><div class="a">닐 라컴 · SPIN Selling</div><div class="who"><b class="r">연구자 · 컨설턴트</b>영업 연구자 · 컨설턴트</div></div>
+          <div><div class="t"><span class="rk">7</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%8B%B9%EC%8B%A0%EC%9D%98%20%EC%84%B8%EC%9D%BC%EC%A6%88%EC%97%90%20SPIN%EC%9D%84%20%EA%B1%B8%EC%96%B4%EB%9D%BC%201%20%EB%8B%90%20%EB%9D%BC%EC%BB%B4" target="_blank" rel="noopener">『당신의 세일즈에 SPIN을 걸어라 1』</a></div><div class="a">닐 라컴 · SPIN Selling</div><div class="who"><b class="r">연구자 · 컨설턴트</b>영업 연구자 · 컨설턴트</div></div>
           <div class="w">상황 · 문제 · 시사 · 해결 질문으로 큰 거래를 푸는 B2B 영업의 고전. 창업자가 직접 영업할 때.<small>2005년 책이라 재고 확인. 최근 책으로는 아론 로스 『안개 속 영업을 깨부숴라』(2025)</small></div>
-          <div class="s"><b class="good">권장</b>고객이 생기면</div>
+          <div class="s"><b class="good">권장</b>고객이 생기면<i class="yr">1988</i></div>
         </div>
-        <div class="bk later" data-s="sell" data-t="later" data-w="r" data-id="price">
+        <div class="bk later" data-s="sell" data-t="later" data-w="w" data-n="1" data-id="godin">
+          <input type="checkbox" id="b-godin" aria-label="세스 고딘의 전략 수업 읽음">
+          <div><div class="t"><span class="rk">8</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%84%B8%EC%8A%A4%20%EA%B3%A0%EB%94%98%EC%9D%98%20%EC%A0%84%EB%9E%B5%20%EC%88%98%EC%97%85" target="_blank" rel="noopener">『세스 고딘의 전략 수업』</a></div><div class="a">세스 고딘 · This Is Strategy</div><div class="who"><b class="w">기자 · 작가</b>요요다인을 창업해 야후에 판 뒤 저술</div></div>
+          <div class="w">전략을 짧은 글 수백 편으로 풀었다. 누구를 위해 무엇을 바꾸려는지부터 묻는다. 방법서라기보다 생각거리.</div>
+          <div class="s"><b class="later">여유</b>고객이 생기면<i class="yr n">2024 · LLM 이후</i></div>
+        </div>
+        <div class="bk later" data-s="sell" data-t="later" data-w="r" data-n="0" data-id="price">
           <input type="checkbox" id="b-price" aria-label="헤르만 지몬 프라이싱 읽음">
-          <div><div class="t"><span class="rk">7</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%97%A4%EB%A5%B4%EB%A7%8C%20%EC%A7%80%EB%AA%AC%20%ED%94%84%EB%9D%BC%EC%9D%B4%EC%8B%B1%20%ED%97%A4%EB%A5%B4%EB%A7%8C%20%EC%A7%80%EB%AA%AC" target="_blank" rel="noopener">『헤르만 지몬 프라이싱』</a></div><div class="a">헤르만 지몬 · Confessions of the Pricing Man</div><div class="who"><b class="r">연구자 · 컨설턴트</b>가격 컨설팅 회사 지몬쿠허 창업자</div></div>
+          <div><div class="t"><span class="rk">9</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%97%A4%EB%A5%B4%EB%A7%8C%20%EC%A7%80%EB%AA%AC%20%ED%94%84%EB%9D%BC%EC%9D%B4%EC%8B%B1%20%ED%97%A4%EB%A5%B4%EB%A7%8C%20%EC%A7%80%EB%AA%AC" target="_blank" rel="noopener">『헤르만 지몬 프라이싱』</a></div><div class="a">헤르만 지몬 · Confessions of the Pricing Man</div><div class="who"><b class="r">연구자 · 컨설턴트</b>가격 컨설팅 회사 지몬쿠허 창업자</div></div>
           <div class="w">가격은 원가가 아니라 고객이 느끼는 가치에서 정한다.</div>
-          <div class="s"><b class="later">여유</b>고객이 생기면</div>
+          <div class="s"><b class="later">여유</b>고객이 생기면<i class="yr">2015</i></div>
         </div>
       </div>
       <div class="area" data-area="team">
-        <h3>팀 · 경영 <small>12권</small></h3>
+        <h3>팀 · 경영 <small>14권</small></h3>
         <p class="sub">사람을 뽑고 회사를 굴리는 일. 혼자일 때는 뒤로 미뤄도 된다.</p>
-        <p class="why">최근에 한국에서 창업한 사람의 복기(『실패를 통과하는 일』)를 맨 앞에 두었다. 어려운 결정은 『하드씽』, 버티는 법은 벨스키, 작게 가는 길은 『미니멀리스트 창업가』. 일곱 권이 창업자의 책이다. 연구자 · 경영자의 책은 사람이 늘 때.</p>
-        <div class="bk must" data-s="now" data-t="must" data-w="f" data-id="park">
+        <p class="why">최근에 한국에서 창업한 사람의 복기(『실패를 통과하는 일』, 2025)를 맨 앞에 두었다. 어려운 결정은 『하드씽』, 버티는 법은 벨스키, 작게 가는 길은 『미니멀리스트 창업가』. <b>LLM 이후</b>로는 그 밖에 AI와 일하는 법 『듀얼 브레인』(2024)과 스트라이프 COO의 『스케일링 피플』(2023).</p>
+        <div class="bk must" data-s="now" data-t="must" data-w="f" data-n="1" data-id="park">
           <input type="checkbox" id="b-park" aria-label="실패를 통과하는 일 읽음">
           <div><div class="t"><span class="rk">1</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8B%A4%ED%8C%A8%EB%A5%BC%20%ED%86%B5%EA%B3%BC%ED%95%98%EB%8A%94%20%EC%9D%BC%20%EB%B0%95%EC%86%8C%EB%A0%B9" target="_blank" rel="noopener">『실패를 통과하는 일』</a></div><div class="a">박소령 · 2025</div><div class="who"><b class="f">창업자</b>퍼블리(2015) 창업자</div></div>
           <div class="w">10년 가까이 회사를 운영하고 정리하기까지, 무엇을 잘못 판단했는지를 창업자가 직접 복기했다. 한국에서 최근에 창업한 사람이 쓴 드문 책.</div>
-          <div class="s"><b class="must">필수</b>지금</div>
+          <div class="s"><b class="must">필수</b>지금<i class="yr n">2025 · LLM 이후</i></div>
         </div>
-        <div class="bk must" data-s="co" data-t="must" data-w="f" data-id="hard">
+        <div class="bk must" data-s="co" data-t="must" data-w="f" data-n="0" data-id="hard">
           <input type="checkbox" id="b-hard" aria-label="하드씽 읽음">
           <div><div class="t"><span class="rk">2</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%95%98%EB%93%9C%EC%94%BD%20%EB%B2%A4%20%ED%98%B8%EB%A1%9C%EC%9C%84%EC%B8%A0" target="_blank" rel="noopener">『하드씽』</a></div><div class="a">벤 호로위츠 · The Hard Thing About Hard Things</div><div class="who"><b class="f">창업자</b>옵스웨어(1999)를 만들어 HP에 팔았다</div></div>
           <div class="w">해고 · 자금난 · 강등 같은 답 없는 결정들. 회사를 운영해 본 사람의 기록.</div>
-          <div class="s"><b class="must">필수</b>회사가 되면</div>
+          <div class="s"><b class="must">필수</b>회사가 되면<i class="yr">2014</i></div>
         </div>
-        <div class="bk good" data-s="build" data-t="good" data-w="f" data-id="iljob">
+        <div class="bk good" data-s="build" data-t="good" data-w="f" data-n="0" data-id="iljob">
           <input type="checkbox" id="b-iljob" aria-label="창업가의 일 읽음">
           <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%B0%BD%EC%97%85%EA%B0%80%EC%9D%98%20%EC%9D%BC%20%EC%9E%84%EC%A0%95%EB%AF%BC" target="_blank" rel="noopener">『창업가의 일』</a></div><div class="a">임정민</div><div class="who"><b class="f">창업자</b>게임 회사를 창업해 판 뒤 구글 캠퍼스 서울 총괄</div></div>
           <div class="w">직접 창업해 회사를 판 뒤 구글 캠퍼스 서울을 맡았던 저자가 쓴, 한국에서 창업가가 실제로 하는 일.</div>
-          <div class="s"><b class="good">권장</b>만들기 시작하면</div>
+          <div class="s"><b class="good">권장</b>만들기 시작하면<i class="yr">2017</i></div>
         </div>
-        <div class="bk good" data-s="build" data-t="good" data-w="f" data-id="messy">
+        <div class="bk good" data-s="build" data-t="good" data-w="f" data-n="0" data-id="messy">
           <input type="checkbox" id="b-messy" aria-label="어도비 CPO의 혁신전략 읽음">
           <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%96%B4%EB%8F%84%EB%B9%84%20CPO%EC%9D%98%20%ED%98%81%EC%8B%A0%EC%A0%84%EB%9E%B5%20%EC%8A%A4%EC%BD%A7%20%EB%B2%A8%EC%8A%A4%ED%82%A4" target="_blank" rel="noopener">『어도비 CPO의 혁신전략』</a></div><div class="a">스콧 벨스키 · The Messy Middle</div><div class="who"><b class="f">창업자</b>비핸스 창업자, 어도비에 매각</div></div>
           <div class="w">시작과 끝 사이의 긴 중간을 버티고 고쳐 가는 법. 창업해서 판 사람이 쓴 운영 일지에 가깝다.<small>번역서 제목과 달리 내용은 창업기다</small></div>
-          <div class="s"><b class="good">권장</b>만들기 시작하면</div>
+          <div class="s"><b class="good">권장</b>만들기 시작하면<i class="yr">2018</i></div>
         </div>
-        <div class="bk good" data-s="now" data-t="good" data-w="f" data-id="mini">
+        <div class="bk good" data-s="now" data-t="good" data-w="f" data-n="0" data-id="mini">
           <input type="checkbox" id="b-mini" aria-label="미니멀리스트 창업가 읽음">
           <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%AF%B8%EB%8B%88%EB%A9%80%EB%A6%AC%EC%8A%A4%ED%8A%B8%20%EC%B0%BD%EC%97%85%EA%B0%80%20%EC%82%AC%ED%9E%90%20%EB%9D%BC%EB%B9%88%EC%A7%80%EC%95%84" target="_blank" rel="noopener">『미니멀리스트 창업가』</a></div><div class="a">사힐 라빈지아 · The Minimalist Entrepreneur</div><div class="who"><b class="f">창업자</b>검로드(2011) 창업자</div></div>
           <div class="w">검로드 창업자. 투자를 받아 크게 키우려다 접고, 작게 벌면서 오래 가는 회사로 바꾼 경험.<small>한국어판 2025년 7월</small></div>
-          <div class="s"><b class="good">권장</b>지금</div>
+          <div class="s"><b class="good">권장</b>지금<i class="yr">2021</i></div>
         </div>
-        <div class="bk good" data-s="co" data-t="good" data-w="r" data-id="fd">
+        <div class="bk good" data-s="now" data-t="good" data-w="r" data-n="1" data-id="dual">
+          <input type="checkbox" id="b-dual" aria-label="듀얼 브레인 읽음">
+          <div><div class="t"><span class="rk">6</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%93%80%EC%96%BC%20%EB%B8%8C%EB%A0%88%EC%9D%B8%20%EC%9D%B4%EC%84%A0%20%EB%AA%B0%EB%A6%AD" target="_blank" rel="noopener">『듀얼 브레인』</a></div><div class="a">이선 몰릭 · Co-Intelligence (2024)</div><div class="who"><b class="r">연구자 · 컨설턴트</b>와튼스쿨 교수</div></div>
+          <div class="w">AI를 도구가 아니라 동료로 쓰는 법. 혼자 여러 역할을 해야 하는 초기에 일하는 방식부터 바꾼다.<small>『듀얼 브레인 2.0』이 2026년 12월 예약판매 중</small></div>
+          <div class="s"><b class="good">권장</b>지금<i class="yr n">2024 · LLM 이후</i></div>
+        </div>
+        <div class="bk good" data-s="co" data-t="good" data-w="r" data-n="0" data-id="fd">
           <input type="checkbox" id="b-fd" aria-label="창업자의 딜레마 읽음">
-          <div><div class="t"><span class="rk">6</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%B0%BD%EC%97%85%EC%9E%90%EC%9D%98%20%EB%94%9C%EB%A0%88%EB%A7%88%20%EB%85%B8%EC%95%94%20%EC%99%80%EC%84%9C%EB%A8%BC" target="_blank" rel="noopener">『창업자의 딜레마』</a></div><div class="a">노암 와서먼 · The Founder&#x27;s Dilemmas</div><div class="who"><b class="r">연구자 · 컨설턴트</b>하버드 경영대학원에서 창업자를 연구</div></div>
+          <div><div class="t"><span class="rk">7</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%B0%BD%EC%97%85%EC%9E%90%EC%9D%98%20%EB%94%9C%EB%A0%88%EB%A7%88%20%EB%85%B8%EC%95%94%20%EC%99%80%EC%84%9C%EB%A8%BC" target="_blank" rel="noopener">『창업자의 딜레마』</a></div><div class="a">노암 와서먼 · The Founder&#x27;s Dilemmas</div><div class="who"><b class="r">연구자 · 컨설턴트</b>하버드 경영대학원에서 창업자를 연구</div></div>
           <div class="w">공동창업자 · 지분 · 역할 나누기에서 회사가 깨지는 지점들. 같이 할 사람이 생기면 읽는다.</div>
-          <div class="s"><b class="good">권장</b>회사가 되면</div>
+          <div class="s"><b class="good">권장</b>회사가 되면<i class="yr">2012</i></div>
         </div>
-        <div class="bk good" data-s="co" data-t="good" data-w="o" data-id="hom">
+        <div class="bk good" data-s="co" data-t="good" data-w="o" data-n="0" data-id="hom">
           <input type="checkbox" id="b-hom" aria-label="하이 아웃풋 매니지먼트 읽음">
-          <div><div class="t"><span class="rk">7</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%95%98%EC%9D%B4%20%EC%95%84%EC%9B%83%ED%92%8B%20%EB%A7%A4%EB%8B%88%EC%A7%80%EB%A8%BC%ED%8A%B8%20%EC%95%A4%EB%93%9C%EB%A3%A8%20%EA%B7%B8%EB%A1%9C%EB%B8%8C" target="_blank" rel="noopener">『하이 아웃풋 매니지먼트』</a></div><div class="a">앤드루 그로브 · High Output Management</div><div class="who"><b class="o">경영자 · 실무자</b>인텔 CEO</div></div>
+          <div><div class="t"><span class="rk">8</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%95%98%EC%9D%B4%20%EC%95%84%EC%9B%83%ED%92%8B%20%EB%A7%A4%EB%8B%88%EC%A7%80%EB%A8%BC%ED%8A%B8%20%EC%95%A4%EB%93%9C%EB%A3%A8%20%EA%B7%B8%EB%A1%9C%EB%B8%8C" target="_blank" rel="noopener">『하이 아웃풋 매니지먼트』</a></div><div class="a">앤드루 그로브 · High Output Management</div><div class="who"><b class="o">경영자 · 실무자</b>인텔 CEO</div></div>
           <div class="w">관리자의 산출물은 팀의 산출물이다. 일대일 면담과 회의를 다루는 고전.</div>
-          <div class="s"><b class="good">권장</b>회사가 되면</div>
+          <div class="s"><b class="good">권장</b>회사가 되면<i class="yr">1983</i></div>
         </div>
-        <div class="bk later" data-s="build" data-t="later" data-w="o" data-id="wb">
+        <div class="bk later" data-s="co" data-t="later" data-w="o" data-n="1" data-id="scaling">
+          <input type="checkbox" id="b-scaling" aria-label="스케일링 피플 읽음">
+          <div><div class="t"><span class="rk">9</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%A4%EC%BC%80%EC%9D%BC%EB%A7%81%20%ED%94%BC%ED%94%8C%20%ED%81%B4%EB%A0%88%EC%96%B4%20%ED%9C%B4%EC%8A%A4%20%EC%A1%B4%EC%8A%A8" target="_blank" rel="noopener">『스케일링 피플』</a></div><div class="a">클레어 휴스 존슨 · Scaling People</div><div class="who"><b class="o">경영자 · 실무자</b>스트라이프 COO</div></div>
+          <div class="w">직원 수백 명에서 수천 명으로 클 때의 운영 체계 — 채용, 목표, 회의, 평가. 팀이 커진 뒤에 편다.</div>
+          <div class="s"><b class="later">여유</b>회사가 되면<i class="yr n">2023 · LLM 이후</i></div>
+        </div>
+        <div class="bk later" data-s="build" data-t="later" data-w="o" data-n="0" data-id="wb">
           <input type="checkbox" id="b-wb" aria-label="순서 파괴 읽음">
-          <div><div class="t"><span class="rk">8</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%88%9C%EC%84%9C%20%ED%8C%8C%EA%B4%B4%20%EC%BD%9C%EB%A6%B0%20%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B4" target="_blank" rel="noopener">『순서 파괴』</a></div><div class="a">콜린 브라이어 · 빌 카 · Working Backwards</div><div class="who"><b class="o">경영자 · 실무자</b>아마존 임원</div></div>
+          <div><div class="t"><span class="rk">10</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%88%9C%EC%84%9C%20%ED%8C%8C%EA%B4%B4%20%EC%BD%9C%EB%A6%B0%20%EB%B8%8C%EB%9D%BC%EC%9D%B4%EC%96%B4" target="_blank" rel="noopener">『순서 파괴』</a></div><div class="a">콜린 브라이어 · 빌 카 · Working Backwards</div><div class="who"><b class="o">경영자 · 실무자</b>아마존 임원</div></div>
           <div class="w">아마존 임원 두 사람이 쓴 아마존의 일하는 방식. 만들기 전에 보도자료부터 쓰는 「거꾸로 일하기」가 여기 나온다.</div>
-          <div class="s"><b class="later">여유</b>만들기 시작하면</div>
+          <div class="s"><b class="later">여유</b>만들기 시작하면<i class="yr">2021</i></div>
         </div>
-        <div class="bk later" data-s="now" data-t="later" data-w="f" data-id="rework">
+        <div class="bk later" data-s="now" data-t="later" data-w="f" data-n="0" data-id="rework">
           <input type="checkbox" id="b-rework" aria-label="리워크 읽음">
-          <div><div class="t"><span class="rk">9</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%AC%EC%9B%8C%ED%81%AC%20%EC%A0%9C%EC%9D%B4%EC%8A%A8%20%ED%94%84%EB%9D%BC%EC%9D%B4%EB%93%9C" target="_blank" rel="noopener">『리워크』</a></div><div class="a">제이슨 프라이드 · 데이비드 하이네마이어 핸슨 · Rework</div><div class="who"><b class="f">창업자</b>베이스캠프(1999) 창업자</div></div>
+          <div><div class="t"><span class="rk">11</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%AC%EC%9B%8C%ED%81%AC%20%EC%A0%9C%EC%9D%B4%EC%8A%A8%20%ED%94%84%EB%9D%BC%EC%9D%B4%EB%93%9C" target="_blank" rel="noopener">『리워크』</a></div><div class="a">제이슨 프라이드 · 데이비드 하이네마이어 핸슨 · Rework</div><div class="who"><b class="f">창업자</b>베이스캠프(1999) 창업자</div></div>
           <div class="w">투자 없이 작게, 오래 가는 길. 실리콘밸리식과 다른 관점을 하나 가져 둔다.</div>
-          <div class="s"><b class="later">여유</b>지금</div>
+          <div class="s"><b class="later">여유</b>지금<i class="yr">2010</i></div>
         </div>
-        <div class="bk later" data-s="co" data-t="later" data-w="f" data-id="hgh">
+        <div class="bk later" data-s="co" data-t="later" data-w="f" data-n="0" data-id="hgh">
           <input type="checkbox" id="b-hgh" aria-label="유니콘 성장을 위한 하이 그로스 핸드북 읽음">
-          <div><div class="t"><span class="rk">10</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%95%98%EC%9D%B4%20%EA%B7%B8%EB%A1%9C%EC%8A%A4%20%ED%95%B8%EB%93%9C%EB%B6%81%20%EC%9D%BC%EB%9D%BC%EB%93%9C%20%EA%B8%B8" target="_blank" rel="noopener">『유니콘 성장을 위한 하이 그로스 핸드북』</a></div><div class="a">일라드 길 · High Growth Handbook</div><div class="who"><b class="f">창업자</b>믹서랩스(트위터에 매각) · 컬러 공동창업자, 투자자</div></div>
+          <div><div class="t"><span class="rk">12</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%95%98%EC%9D%B4%20%EA%B7%B8%EB%A1%9C%EC%8A%A4%20%ED%95%B8%EB%93%9C%EB%B6%81%20%EC%9D%BC%EB%9D%BC%EB%93%9C%20%EA%B8%B8" target="_blank" rel="noopener">『유니콘 성장을 위한 하이 그로스 핸드북』</a></div><div class="a">일라드 길 · High Growth Handbook</div><div class="who"><b class="f">창업자</b>믹서랩스(트위터에 매각) · 컬러 공동창업자, 투자자</div></div>
           <div class="w">스트라이프 · 에어비앤비 같은 2010년대 회사의 창업자 · 임원에게 직접 물은 기록. 빠르게 클 때 생기는 문제들.</div>
-          <div class="s"><b class="later">여유</b>회사가 되면</div>
+          <div class="s"><b class="later">여유</b>회사가 되면<i class="yr">2018</i></div>
         </div>
-        <div class="bk later" data-s="co" data-t="later" data-w="o" data-id="rc">
+        <div class="bk later" data-s="co" data-t="later" data-w="o" data-n="0" data-id="rc">
           <input type="checkbox" id="b-rc" aria-label="실리콘밸리의 팀장들 읽음">
-          <div><div class="t"><span class="rk">11</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8B%A4%EB%A6%AC%EC%BD%98%EB%B0%B8%EB%A6%AC%EC%9D%98%20%ED%8C%80%EC%9E%A5%EB%93%A4%20%ED%82%B4%20%EC%8A%A4%EC%BD%A7" target="_blank" rel="noopener">『실리콘밸리의 팀장들』</a></div><div class="a">킴 스콧 · Radical Candor</div><div class="who"><b class="o">경영자 · 실무자</b>구글 · 애플 임원</div></div>
+          <div><div class="t"><span class="rk">13</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8B%A4%EB%A6%AC%EC%BD%98%EB%B0%B8%EB%A6%AC%EC%9D%98%20%ED%8C%80%EC%9E%A5%EB%93%A4%20%ED%82%B4%20%EC%8A%A4%EC%BD%A7" target="_blank" rel="noopener">『실리콘밸리의 팀장들』</a></div><div class="a">킴 스콧 · Radical Candor</div><div class="who"><b class="o">경영자 · 실무자</b>구글 · 애플 임원</div></div>
           <div class="w">아끼면서 직설적으로 말하기. 피드백 주는 법.</div>
-          <div class="s"><b class="later">여유</b>회사가 되면</div>
+          <div class="s"><b class="later">여유</b>회사가 되면<i class="yr">2017</i></div>
         </div>
-        <div class="bk later" data-s="co" data-t="later" data-w="i" data-id="okr">
+        <div class="bk later" data-s="co" data-t="later" data-w="i" data-n="0" data-id="okr">
           <input type="checkbox" id="b-okr" aria-label="OKR 읽음">
-          <div><div class="t"><span class="rk">12</span><a href="https://search.kyobobook.co.kr/search?keyword=OKR%20%EC%A1%B4%20%EB%8F%84%EC%96%B4" target="_blank" rel="noopener">『OKR』</a></div><div class="a">존 도어 · Measure What Matters</div><div class="who"><b class="i">투자자</b>클라이너 퍼킨스 투자자</div></div>
+          <div><div class="t"><span class="rk">14</span><a href="https://search.kyobobook.co.kr/search?keyword=OKR%20%EC%A1%B4%20%EB%8F%84%EC%96%B4" target="_blank" rel="noopener">『OKR』</a></div><div class="a">존 도어 · Measure What Matters</div><div class="who"><b class="i">투자자</b>클라이너 퍼킨스 투자자</div></div>
           <div class="w">목표와 핵심 결과로 팀의 방향을 맞춘다.</div>
-          <div class="s"><b class="later">여유</b>회사가 되면</div>
+          <div class="s"><b class="later">여유</b>회사가 되면<i class="yr">2018</i></div>
         </div>
       </div>
       <div class="area" data-area="money">
-        <h3>돈 · 투자 <small>3권</small></h3>
+        <h3>돈 · 투자 <small>4권</small></h3>
         <p class="sub">숫자를 읽고, 투자 계약서 앞에서 당황하지 않을 만큼.</p>
-        <p class="why">회계가 먼저다. 투자는 국내 기준으로 쓴 『스타트업 투자유치』를 먼저, 미국식 계약 조항은 『벤처딜』.</p>
-        <div class="bk must" data-s="build" data-t="must" data-w="r" data-id="acct">
+        <p class="why">회계가 먼저다. 투자는 국내 기준으로 쓴 『스타트업 투자유치』를 먼저, 미국식 계약 조항은 『벤처딜』. <b>LLM 이후</b>에 나온 것은 『스타트업 투자유치』(2025)와 『벤처 마인드셋』(2024).</p>
+        <div class="bk must" data-s="build" data-t="must" data-w="r" data-n="0" data-id="acct">
           <input type="checkbox" id="b-acct" aria-label="회계 천재가 된 홍 대리 1: 회계의 본질 읽음">
           <div><div class="t"><span class="rk">1</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%9A%8C%EA%B3%84%20%EC%B2%9C%EC%9E%AC%EA%B0%80%20%EB%90%9C%20%ED%99%8D%20%EB%8C%80%EB%A6%AC%201%3A%20%ED%9A%8C%EA%B3%84%EC%9D%98%20%EB%B3%B8%EC%A7%88%20%EC%86%90%EB%B4%89%EC%84%9D" target="_blank" rel="noopener">『회계 천재가 된 홍 대리 1: 회계의 본질』</a></div><div class="a">손봉석</div><div class="who"><b class="r">연구자 · 컨설턴트</b>공인회계사</div></div>
           <div class="w">소설로 읽는 회계 기초. 손익계산서와 현금흐름을 구분하게 된다.</div>
-          <div class="s"><b class="must">필수</b>만들기 시작하면</div>
+          <div class="s"><b class="must">필수</b>만들기 시작하면<i class="yr">2007</i></div>
         </div>
-        <div class="bk good" data-s="co" data-t="good" data-w="i" data-id="invest">
+        <div class="bk good" data-s="co" data-t="good" data-w="i" data-n="1" data-id="invest">
           <input type="checkbox" id="b-invest" aria-label="스타트업 투자유치 읽음">
           <div><div class="t"><span class="rk">2</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%20%ED%88%AC%EC%9E%90%EC%9C%A0%EC%B9%98%20%EC%9D%B4%ED%83%9D%EA%B2%BD" target="_blank" rel="noopener">『스타트업 투자유치』</a></div><div class="a">이택경 · 2025</div><div class="who"><b class="i">투자자</b>다음(1995) 공동창업자, 매쉬업벤처스 대표</div></div>
           <div class="w">한국에서 초기 투자를 받는 절차와 계약. 창업해 본 투자자가 국내 기준으로 썼다.</div>
-          <div class="s"><b class="good">권장</b>회사가 되면</div>
+          <div class="s"><b class="good">권장</b>회사가 되면<i class="yr n">2025 · LLM 이후</i></div>
         </div>
-        <div class="bk good" data-s="co" data-t="good" data-w="i" data-id="vd">
+        <div class="bk good" data-s="co" data-t="good" data-w="i" data-n="0" data-id="vd">
           <input type="checkbox" id="b-vd" aria-label="벤처딜, 실리콘밸리 투자 바이블 읽음">
           <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%B2%A4%EC%B2%98%EB%94%9C%2C%20%EC%8B%A4%EB%A6%AC%EC%BD%98%EB%B0%B8%EB%A6%AC%20%ED%88%AC%EC%9E%90%20%EB%B0%94%EC%9D%B4%EB%B8%94%20%EB%B8%8C%EB%9E%98%EB%93%9C%20%ED%8E%A0%EB%93%9C" target="_blank" rel="noopener">『벤처딜, 실리콘밸리 투자 바이블』</a></div><div class="a">브래드 펠드 · 제이슨 멘델슨 · Venture Deals</div><div class="who"><b class="i">투자자</b>창업자 출신 투자자, 테크스타 공동창업</div></div>
           <div class="w">텀시트 조항을 하나씩 풀어 준다. 투자 이야기가 오갈 때 읽는다.</div>
-          <div class="s"><b class="good">권장</b>회사가 되면</div>
+          <div class="s"><b class="good">권장</b>회사가 되면<i class="yr">2011</i></div>
+        </div>
+        <div class="bk later" data-s="co" data-t="later" data-w="r" data-n="1" data-id="vm">
+          <input type="checkbox" id="b-vm" aria-label="벤처 마인드셋 읽음">
+          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%B2%A4%EC%B2%98%20%EB%A7%88%EC%9D%B8%EB%93%9C%EC%85%8B%20%EC%9D%BC%EB%A6%AC%EC%95%BC%20%EC%8A%A4%ED%8A%B8%EB%A0%88%EB%B6%88%EB%9D%BC%EC%98%88%ED%94%84" target="_blank" rel="noopener">『벤처 마인드셋』</a></div><div class="a">일리야 스트레불라예프 · 알렉스 당 · The Venture Mindset (2024)</div><div class="who"><b class="r">연구자 · 컨설턴트</b>스탠퍼드 경영대학원 교수</div></div>
+          <div class="w">투자자가 결정을 내리는 원칙들. 투자자의 눈으로 내 아이디어를 한 번 본다.</div>
+          <div class="s"><b class="later">여유</b>회사가 되면<i class="yr n">2024 · LLM 이후</i></div>
         </div>
       </div>
       <div class="area" data-area="story">
-        <h3>이야기 <small>4권</small></h3>
+        <h3>이야기 <small>8권</small></h3>
         <p class="sub">방법론에 지칠 때 읽는 회고와 사례.</p>
-        <p class="why">꼭 읽어야 하는 책은 없다. 한국에서 제품을 만든 이야기인 『유난한 도전』부터.</p>
-        <div class="bk good" data-s="any" data-t="good" data-w="w" data-id="toss">
+        <p class="why">꼭 읽어야 하는 책은 없다. 한국에서 제품을 만든 이야기인 『유난한 도전』부터. <b>LLM 이후</b>에 나온 넷(2025)은 AI 회사와 그 창업자들 이야기다.</p>
+        <div class="bk good" data-s="any" data-t="good" data-w="w" data-n="0" data-id="toss">
           <input type="checkbox" id="b-toss" aria-label="유난한 도전 읽음">
           <div><div class="t"><span class="rk">1</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%9C%A0%EB%82%9C%ED%95%9C%20%EB%8F%84%EC%A0%84%20%EC%A0%95%EA%B2%BD%ED%99%94" target="_blank" rel="noopener">『유난한 도전』</a></div><div class="a">정경화</div><div class="who"><b class="w">기자 · 작가</b>토스 팀 안에서 쓴 기록</div></div>
           <div class="w">토스 팀이 겪은 실패와 그 뒤. 한국에서 제품을 만든 과정.</div>
-          <div class="s"><b class="good">권장</b>쉬어갈 때</div>
+          <div class="s"><b class="good">권장</b>쉬어갈 때<i class="yr">2022</i></div>
         </div>
-        <div class="bk later" data-s="any" data-t="later" data-w="f" data-id="restart">
+        <div class="bk later" data-s="any" data-t="later" data-w="f" data-n="1" data-id="gates">
+          <input type="checkbox" id="b-gates" aria-label="소스 코드: 더 비기닝 읽음">
+          <div><div class="t"><span class="rk">2</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%86%8C%EC%8A%A4%20%EC%BD%94%EB%93%9C%20%EB%8D%94%20%EB%B9%84%EA%B8%B0%EB%8B%9D%20%EB%B9%8C%20%EA%B2%8C%EC%9D%B4%EC%B8%A0" target="_blank" rel="noopener">『소스 코드: 더 비기닝』</a></div><div class="a">빌 게이츠 · Source Code</div><div class="who"><b class="f">창업자</b>마이크로소프트(1975) 공동창업자</div></div>
+          <div class="w">마이크로소프트를 세우기까지의 회고록. 회사는 오래됐지만 책은 2025년에 나왔다.</div>
+          <div class="s"><b class="later">여유</b>쉬어갈 때<i class="yr n">2025 · LLM 이후</i></div>
+        </div>
+        <div class="bk later" data-s="any" data-t="later" data-w="f" data-n="1" data-id="super">
+          <input type="checkbox" id="b-super" aria-label="AI 혁명, 슈퍼 에이전시 읽음">
+          <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%88%ED%8D%BC%20%EC%97%90%EC%9D%B4%EC%A0%84%EC%8B%9C%20%EB%A6%AC%EB%93%9C%20%ED%98%B8%ED%94%84%EB%A8%BC" target="_blank" rel="noopener">『AI 혁명, 슈퍼 에이전시』</a></div><div class="a">리드 호프먼 · 그레그 비토 · Superagency (2025)</div><div class="who"><b class="f">창업자</b>링크드인(2002) 공동창업자</div></div>
+          <div class="w">링크드인 창업자가 쓴 AI 낙관론. 방법이 아니라 전망을 다룬다.</div>
+          <div class="s"><b class="later">여유</b>쉬어갈 때<i class="yr n">2025 · LLM 이후</i></div>
+        </div>
+        <div class="bk later" data-s="any" data-t="later" data-w="w" data-n="1" data-id="empire">
+          <input type="checkbox" id="b-empire" aria-label="AI 제국: 권력, 자본, 노동 읽음">
+          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=AI%20%EC%A0%9C%EA%B5%AD%20%EC%B9%B4%EB%A0%8C%20%ED%95%98%EC%98%A4" target="_blank" rel="noopener">『AI 제국: 권력, 자본, 노동』</a></div><div class="a">카렌 하오 · Empire of AI (2025)</div><div class="who"><b class="w">기자 · 작가</b>기술 전문 기자</div></div>
+          <div class="w">오픈AI의 성장을 비판적으로 취재한 기록. 낙관론 옆에 반대편 시각을 하나 둔다.<small>한국어판 2026년 2월</small></div>
+          <div class="s"><b class="later">여유</b>쉬어갈 때<i class="yr n">2025 · LLM 이후</i></div>
+        </div>
+        <div class="bk later" data-s="any" data-t="later" data-w="w" data-n="1" data-id="altman">
+          <input type="checkbox" id="b-altman" aria-label="미래를 사는 사람 샘 올트먼 읽음">
+          <div><div class="t"><span class="rk">5</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%AF%B8%EB%9E%98%EB%A5%BC%20%EC%82%AC%EB%8A%94%20%EC%82%AC%EB%9E%8C%20%EC%83%98%20%EC%98%AC%ED%8A%B8%EB%A8%BC" target="_blank" rel="noopener">『미래를 사는 사람 샘 올트먼』</a></div><div class="a">키치 헤이기 · The Optimist</div><div class="who"><b class="w">기자 · 작가</b>월스트리트저널 기자</div></div>
+          <div class="w">샘 올트먼과 오픈AI를 취재한 전기. 『AI 제국』과 같이 읽으면 시각이 균형 잡힌다.</div>
+          <div class="s"><b class="later">여유</b>쉬어갈 때<i class="yr n">2025 · LLM 이후</i></div>
+        </div>
+        <div class="bk later" data-s="any" data-t="later" data-w="f" data-n="0" data-id="restart">
           <input type="checkbox" id="b-restart" aria-label="리스타트: 야놀자 창업자 이수진의 경영 일기 읽음">
-          <div><div class="t"><span class="rk">2</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%AC%EC%8A%A4%ED%83%80%ED%8A%B8%20%EC%95%BC%EB%86%80%EC%9E%90%20%EC%9D%B4%EC%88%98%EC%A7%84" target="_blank" rel="noopener">『리스타트: 야놀자 창업자 이수진의 경영 일기』</a></div><div class="a">이수진</div><div class="who"><b class="f">창업자</b>야놀자(2005) 창업자</div></div>
+          <div><div class="t"><span class="rk">6</span><a href="https://search.kyobobook.co.kr/search?keyword=%EB%A6%AC%EC%8A%A4%ED%83%80%ED%8A%B8%20%EC%95%BC%EB%86%80%EC%9E%90%20%EC%9D%B4%EC%88%98%EC%A7%84" target="_blank" rel="noopener">『리스타트: 야놀자 창업자 이수진의 경영 일기』</a></div><div class="a">이수진</div><div class="who"><b class="f">창업자</b>야놀자(2005) 창업자</div></div>
           <div class="w">모텔 청소부에서 시작해 유니콘이 되기까지 창업자가 쓴 일기.</div>
-          <div class="s"><b class="later">여유</b>쉬어갈 때</div>
+          <div class="s"><b class="later">여유</b>쉬어갈 때<i class="yr">2015</i></div>
         </div>
-        <div class="bk later" data-s="any" data-t="later" data-w="f" data-id="shoe">
+        <div class="bk later" data-s="any" data-t="later" data-w="f" data-n="0" data-id="shoe">
           <input type="checkbox" id="b-shoe" aria-label="슈독 읽음">
-          <div><div class="t"><span class="rk">3</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%88%EB%8F%85%20%ED%95%84%20%EB%82%98%EC%9D%B4%ED%8A%B8" target="_blank" rel="noopener">『슈독』</a></div><div class="a">필 나이트 · Shoe Dog</div><div class="who"><b class="f">창업자</b>나이키(1964) 창업자</div></div>
+          <div><div class="t"><span class="rk">7</span><a href="https://search.kyobobook.co.kr/search?keyword=%EC%8A%88%EB%8F%85%20%ED%95%84%20%EB%82%98%EC%9D%B4%ED%8A%B8" target="_blank" rel="noopener">『슈독』</a></div><div class="a">필 나이트 · Shoe Dog</div><div class="who"><b class="f">창업자</b>나이키(1964) 창업자</div></div>
           <div class="w">나이키 창업자의 회고록. 러너라서 더 잘 읽힌다.</div>
-          <div class="s"><b class="later">여유</b>쉬어갈 때</div>
+          <div class="s"><b class="later">여유</b>쉬어갈 때<i class="yr">2016</i></div>
         </div>
-        <div class="bk later" data-s="any" data-t="later" data-w="w" data-id="kraft">
+        <div class="bk later" data-s="any" data-t="later" data-w="w" data-n="0" data-id="kraft">
           <input type="checkbox" id="b-kraft" aria-label="크래프톤 웨이 읽음">
-          <div><div class="t"><span class="rk">4</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4%20%EC%9B%A8%EC%9D%B4%20%EC%9D%B4%EA%B8%B0%EB%AC%B8" target="_blank" rel="noopener">『크래프톤 웨이』</a></div><div class="a">이기문</div><div class="who"><b class="w">기자 · 작가</b>기자</div></div>
+          <div><div class="t"><span class="rk">8</span><a href="https://search.kyobobook.co.kr/search?keyword=%ED%81%AC%EB%9E%98%ED%94%84%ED%86%A4%20%EC%9B%A8%EC%9D%B4%20%EC%9D%B4%EA%B8%B0%EB%AC%B8" target="_blank" rel="noopener">『크래프톤 웨이』</a></div><div class="a">이기문</div><div class="who"><b class="w">기자 · 작가</b>기자</div></div>
           <div class="w">블루홀 창업부터 배틀그라운드까지. 제작과 경영이 부딪히는 이야기.</div>
-          <div class="s"><b class="later">여유</b>쉬어갈 때</div>
+          <div class="s"><b class="later">여유</b>쉬어갈 때<i class="yr">2021</i></div>
         </div>
       </div>
     </div>
@@ -696,8 +730,9 @@
         <li><b>한국어 책으로 바꾼 것 (2026-12-06).</b> 한국어판이 없던 The Mom Test → 『린 고객 개발』, Traction → 『마케팅 설계자』(강의 판매 색이 짙어 12/18에 뺐다), Refactoring UI → 『UX 원칙』, Shape Up → 『조직을 성공으로 이끄는 프로덕트 오너』, Founding Sales → 『당신의 세일즈에 SPIN을 걸어라 1』. Running Lean과 The Founder's Dilemmas는 한국어판이 있어서(애시 모리아 『린 스타트업』, 『창업자의 딜레마』) 그것으로 적었다. 영어가 괜찮다면 The Mom Test는 원서로 읽을 만하다 — 얇고 고객 인터뷰만 다룬다.</li>
         <li><b>확인한 것과 못 한 것.</b> 39권 모두 2026-12-06에 교보문고 검색에 국내도서로 나오는 것을 확인했고, 제목은 거기 적힌 대로 맞췄다. 재고(품절 · 절판)는 확인하지 못했다. 2015년 이전에 나온 『창업자의 딜레마』 · 『린 고객 개발』 · 『당신의 세일즈에 SPIN을 걸어라 1』은 중고나 도서관을 봐야 할 수 있다.</li>
         <li><b>LLM 이후 (2026-12-18).</b> 원서가 2024년 이후에 나온 책과 2023~2026년 강의 · 글을 더했다. 남긴 여덟 권 모두 교보문고 검색에 국내도서로 나오는 것을 확인했다. 올트먼의 말은 YC Startup School 2026 대담 요약 글과 Relentless 인터뷰 보도에서 옮겼고, 「옛날 강의를 보지 말라」는 문장은 찾지 못했다. 한국 저자가 쓴 AI 창업 신간도 여럿 있었지만 내용을 확인하지 못해 넣지 않았다.</li>
-        <li><b>누가 썼나 (2026-12-18).</b> 52권 가운데 창업자가 쓴 책 13권, 큰 회사에서 그 일을 맡았던 경영자 · 실무자 16권, 투자자 3권, 연구자 · 컨설턴트 16권, 기자 · 작가 4권이다. 강의나 컨설팅을 팔려고 쓴 색이 짙은 책은 뺐다 — 『마케팅 설계자』, 『AI 프로덕트 기획과 운영』. 작가가 쓴 『스틱!』과 『탁월한 아이디어는 어디서 오는가』도 뺐다. 대신 창업자와 실무자가 쓴 여덟 권을 넣었다. 디자인 · 영업 · 가격 · 회계는 창업자가 쓴 책이 마땅치 않아 연구자 · 컨설턴트 책을 그대로 두었다. 저자 경력은 널리 알려진 것만 적었고 하나하나 다시 확인하지는 않았다.</li>
-        <li><b>창업자 책 위주로 다시 (2026-12-18).</b> 읽는 순서를 창업자가 쓴 책 여덟 가지로 다시 짰다. 권도균의 책은 회사가 1990년대 것이라 뺐고, 한국의 최근 창업자 책으로 『실패를 통과하는 일』(퍼블리, 2025)을 넣었다. 함께 넣은 것은 『어도비 CPO의 혁신전략』(비핸스 창업자), 『하이 그로스 핸드북』, 『리스타트』(야놀자), 『스타트업 투자유치』(다음 공동창업자). 지금은 56권 가운데 창업자가 쓴 책이 16권이다. 창업자 줄에는 회사를 세운 해를 적었다. 토스 · 당근 · 센드버드 같은 최근 회사의 창업자가 직접 쓴 책은 찾지 못했다.</li>
+        <li><b>누가 썼나 (2026-12-18).</b> 지금 62권 가운데 창업자가 쓴 책 18권, 큰 회사에서 그 일을 맡았던 경영자 · 실무자 18권, 투자자 4권, 연구자 · 컨설턴트 16권, 기자 · 작가 6권이다. 강의나 컨설팅을 팔려고 쓴 색이 짙은 책은 뺐다 — 『마케팅 설계자』, 『AI 프로덕트 기획과 운영』. 작가가 쓴 『스틱!』과 『탁월한 아이디어는 어디서 오는가』도 뺐다. 대신 창업자와 실무자가 쓴 책을 넣었다. 디자인 · 영업 · 가격 · 회계는 창업자가 쓴 책이 마땅치 않아 연구자 · 컨설턴트 책을 그대로 두었다. 저자 경력은 널리 알려진 것만 적었고 하나하나 다시 확인하지는 않았다.</li>
+        <li><b>창업자 책 위주로 다시 (2026-12-18).</b> 읽는 순서를 창업자가 쓴 책 여덟 가지로 다시 짰다. 권도균의 책은 회사가 1990년대 것이라 뺐고, 한국의 최근 창업자 책으로 『실패를 통과하는 일』(퍼블리, 2025)을 넣었다. 함께 넣은 것은 『어도비 CPO의 혁신전략』(비핸스 창업자), 『하이 그로스 핸드북』, 『리스타트』(야놀자), 『스타트업 투자유치』(다음 공동창업자). 창업자 줄에는 회사를 세운 해를 적었다. 토스 · 당근 · 센드버드 같은 최근 회사의 창업자가 직접 쓴 책은 찾지 못했다.</li>
+        <li><b>LLM 이후 책을 분야별로 (2026-12-18).</b> 맨 위에 따로 묶어 두었던 LLM 이후 책을 분야마다 나눠 넣고, 분야별로 더 찾아 넣었다. 기준은 원서(국내서는 초판)가 2023년 이후에 나왔고 교보문고 검색에 국내도서로 나오는 것. 지금 16권이다. 새로 넣은 것은 『일의 감각』, 『모던 그로스 마케팅』, 『세스 고딘의 전략 수업』, 『스케일링 피플』, 『소스 코드: 더 비기닝』, 『미래를 사는 사람 샘 올트먼』. 제품 관리와 디자인은 넣을 만한 LLM 이후 책이 거의 없었다. 국내 저자의 AI 창업 · 바이브 코딩 신간(2025~2026)은 여럿 보였지만 저자와 내용을 확인하지 못해 넣지 않았다. 연도는 원서 초판 기준이고 개정판 연도는 따로 확인하지 않았다.</li>
         <li><b>우선순위.</b> 분야 안 순서와 필수 · 권장 · 여유 등급은 「아이디어가 아직 없고, 직접 만들 수 있는 개발자」를 기준으로 이 페이지가 정한 것이다. 얇고 바로 쓸 수 있는 책을 앞에, 이론서와 팀이 생긴 뒤에나 필요한 책을 뒤에 두었다. 사업이 B2B로 정해지면 영업 책을, 소비자 서비스로 정해지면 『훅』과 그로스 책을 앞으로 당긴다.</li>
         <li><b>근거.</b> 아이디어 강의의 목록은 <a class="link-u" href="https://youtu.be/Th8JoIan4dg" target="_blank" rel="noopener">YC 영상</a>과 <a class="link-u" href="https://www.mit.edu/~edchen93/posts/how-to-get-and-evaluate-startup-ideas/" target="_blank" rel="noopener">정리 글</a>에서, 원칙은 <a class="link-u" href="https://paulgraham.com/startupideas.html" target="_blank" rel="noopener">How to Get Startup Ideas</a>와 <a class="link-u" href="https://paulgraham.com/schlep.html" target="_blank" rel="noopener">Schlep Blindness</a>에서 옮겼다. 4주 루틴과 읽는 순서는 이 페이지의 제안이다.</li>
       </ul>
@@ -721,11 +756,11 @@
   var KEY = "startup_basics_v1", done = {};
   try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { done = {}; }
   var rows = [].slice.call(document.querySelectorAll(".bk")), chips = [].slice.call(document.querySelectorAll(".chip"));
-  var areas = [].slice.call(document.querySelectorAll(".area")), cnt = document.getElementById("cnt"), cur = "all", tier = "all", who = "all";
+  var areas = [].slice.call(document.querySelectorAll(".area")), cnt = document.getElementById("cnt"), cur = "all", tier = "all", who = "all", era = "all";
   function render() {
     var shown = 0, read = 0;
     rows.forEach(function (r) {
-      var on = (cur === "all" || r.dataset.s === cur) && (tier === "all" || r.dataset.t === tier) && (who === "all" || who.indexOf(r.dataset.w) >= 0); r.hidden = !on;
+      var on = (cur === "all" || r.dataset.s === cur) && (tier === "all" || r.dataset.t === tier) && (who === "all" || who.indexOf(r.dataset.w) >= 0) && (era === "all" || r.dataset.n === era); r.hidden = !on;
       var d = !!done[r.dataset.id]; r.classList.toggle("done", d); r.querySelector("input").checked = d;
       if (on) { shown++; if (d) read++; }
     });
@@ -738,8 +773,8 @@
     render();
   }); });
   chips.forEach(function (c) { c.addEventListener("click", function () {
-    var k = c.hasAttribute("data-t") ? "t" : c.hasAttribute("data-w") ? "w" : "s";
-    if (k === "t") tier = c.dataset.t; else if (k === "w") who = c.dataset.w; else cur = c.dataset.s;
+    var k = c.hasAttribute("data-t") ? "t" : c.hasAttribute("data-w") ? "w" : c.hasAttribute("data-n") ? "n" : "s";
+    if (k === "t") tier = c.dataset.t; else if (k === "w") who = c.dataset.w; else if (k === "n") era = c.dataset.n; else cur = c.dataset.s;
     chips.forEach(function (x) { if (x.hasAttribute("data-" + k)) x.setAttribute("aria-pressed", x === c ? "true" : "false"); }); render();
   }); });
   render();
