@@ -13,6 +13,7 @@ GitHub Pages(Jekyll)로 서빙하는 정적 사이트. 빌드 없음.
 ├── cs/                   CS 교재
 ├── food/                 푸드 R&D 노트
 ├── vocal_warm/           앱 개인정보처리방침·계정 삭제 안내 (스토어에 URL 등록 — 옮기지 말 것)
+├── pot_and_pillow/       게임 개인정보처리방침, 5개 언어 (스토어에 URL 등록 — 옮기지 말 것)
 │
 ├── assets/               사이트 공용 파일
 │   ├── css/  summer.css (공용 디자인 시스템) · gromit.css (그로밋 장식)
