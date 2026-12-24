@@ -7,7 +7,13 @@ title: "Pot & Pillow 개인정보처리방침"
 
 **최종 수정일: 2026년 12월 24일**
 
-[English](PRIVACY_POLICY) | [日本語](PRIVACY_POLICY_ja) | [繁體中文](PRIVACY_POLICY_zh_TW) | [简体中文](PRIVACY_POLICY_zh_CN)
+<div class="lang-switch">
+  <a href="PRIVACY_POLICY">English</a>
+  <span class="active">한국어</span>
+  <a href="PRIVACY_POLICY_ja">日本語</a>
+  <a href="PRIVACY_POLICY_zh_TW">繁體中文</a>
+  <a href="PRIVACY_POLICY_zh_CN">简体中文</a>
+</div>
 
 Pot & Pillow는 **ttomstudio**(이하 "당사")가 운영하는 1인용 여관 경영 게임입니다. 본 개인정보처리방침은 게임이 귀하의 정보를 어떻게 다루는지 설명합니다.
 

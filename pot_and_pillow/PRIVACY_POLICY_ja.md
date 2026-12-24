@@ -7,7 +7,13 @@ title: "Pot & Pillow プライバシーポリシー"
 
 **最終更新日: 2026年12月24日**
 
-[English](PRIVACY_POLICY) | [한국어](PRIVACY_POLICY_ko) | [繁體中文](PRIVACY_POLICY_zh_TW) | [简体中文](PRIVACY_POLICY_zh_CN)
+<div class="lang-switch">
+  <a href="PRIVACY_POLICY">English</a>
+  <a href="PRIVACY_POLICY_ko">한국어</a>
+  <span class="active">日本語</span>
+  <a href="PRIVACY_POLICY_zh_TW">繁體中文</a>
+  <a href="PRIVACY_POLICY_zh_CN">简体中文</a>
+</div>
 
 Pot & Pillowは**ttomstudio**（以下「当社」）が運営する、1人用の宿屋経営ゲームです。本プライバシーポリシーは、ゲームがお客様の情報をどのように取り扱うかを説明します。
 

@@ -7,7 +7,13 @@ title: "Privacy Policy for Pot & Pillow"
 
 **Last Updated: December 24, 2026**
 
-[한국어](PRIVACY_POLICY_ko) | [日本語](PRIVACY_POLICY_ja) | [繁體中文](PRIVACY_POLICY_zh_TW) | [简体中文](PRIVACY_POLICY_zh_CN)
+<div class="lang-switch">
+  <span class="active">English</span>
+  <a href="PRIVACY_POLICY_ko">한국어</a>
+  <a href="PRIVACY_POLICY_ja">日本語</a>
+  <a href="PRIVACY_POLICY_zh_TW">繁體中文</a>
+  <a href="PRIVACY_POLICY_zh_CN">简体中文</a>
+</div>
 
 Pot & Pillow is a single-player inn management game operated by **ttomstudio** ("we," "our," or "us"). This Privacy Policy explains how the game handles your information.
 
